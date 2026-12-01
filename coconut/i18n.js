@@ -7,8 +7,8 @@
     "How it works": "Paano ito gumagana", "My tree": "Aking puno", "Live cam": "Live cam", "Adopt 🥥": "Mag-ampon 🥥",
     "From $3 a month": "Mula $3 kada buwan",
     "Adopt a coconut tree": "Mag-ampon ng puno ng niyog", "in the Philippines": "sa Pilipinas",
-    "Give it a name, watch it grow from seedling to its first coconuts, say hi on the live cam — and get a coconut treat box at its first harvest.":
-      "Bigyan ito ng pangalan, panoorin itong lumaki mula punla hanggang sa unang bunga, kumustahin sa live cam — at tumanggap ng isang kahon ng niyog na pasalubong sa unang anihan.",
+    "Give it a name, watch it grow from seedling to its first coconuts, say hi on the live cam — and get a Coconut Box at its first harvest.":
+      "Bigyan ito ng pangalan, panoorin itong lumaki mula punla hanggang sa unang bunga, kumustahin sa live cam — at tumanggap ng isang Coconut Box sa unang anihan.",
     "Adopt my coconut tree": "Ampunin ang aking puno ng niyog",
     // how it works
     "How it": "Paano ito", "works": "gumagana",
@@ -19,14 +19,14 @@
     "Adopt": "Mag-ampon", "Pick a plan. One of the farm's dwarf coconut seedlings becomes yours.": "Pumili ng plano. Magiging iyo ang isa sa mga punla ng dwarf na niyog sa sakahan.",
     "Name it": "Pangalanan", "Your tree gets its name on a little wooden tag in the field.": "Isusulat ang pangalan ng iyong puno sa maliit na tatak na kahoy sa taniman.",
     "Watch it grow": "Panoorin itong lumaki", "Follow its stages, the season and the weather — and cheer it up!": "Sundan ang mga yugto nito, ang panahon at ang lagay ng panahon — at pasayahin ito!",
-    "Taste it": "Tikman", "In about three and a half years, your palm gives its first coconuts — and a treat box comes your way.": "Sa loob ng mga tatlo at kalahating taon, mamumunga ang iyong niyog — at may darating na pasalubong para sa iyo.",
+    "Taste it": "Tikman", "In about three and a half years, your palm gives its first coconuts — and your Coconut Box comes your way.": "Sa loob ng mga tatlo at kalahating taon, mamumunga ang iyong niyog — at darating sa iyo ang iyong Coconut Box.",
     // plans
     "Pick your": "Piliin ang iyong", "plan": "plano",
     "Every plan supports the farmers with a fair monthly income.": "Bawat plano ay tumutulong sa mga magsasaka sa patas na buwanang kita.",
     "/ month": "/ buwan", "Most loved": "Pinakagusto",
-    "1 dwarf coconut tree with its name tag": "1 dwarf na niyog na may tatak ng pangalan", "Growth updates & live cam": "Balita sa paglaki at live cam", "A small coconut treat box at first harvest": "Maliit na kahon ng pasalubong sa unang anihan",
-    "1 dwarf coconut tree along the farm path": "1 dwarf na niyog sa tabi ng daanan sa sakahan", "Photo of your tree every season": "Larawan ng iyong puno bawat panahon", "A coconut treat box at first harvest": "Isang kahon ng pasalubong sa unang anihan",
-    "3 dwarf coconut trees side by side": "3 dwarf na niyog na magkakatabi", "Seasonal photos & farmer's note": "Mga larawan bawat panahon at sulat ng magsasaka", "A family-size treat box at first harvest": "Pampamilyang kahon ng pasalubong sa unang anihan",
+    "1 dwarf coconut tree with its name tag": "1 dwarf na niyog na may tatak ng pangalan", "Growth updates & live cam": "Balita sa paglaki at live cam", "A small Coconut Box at first harvest": "Maliit na Coconut Box sa unang anihan",
+    "1 dwarf coconut tree along the farm path": "1 dwarf na niyog sa tabi ng daanan sa sakahan", "Photo of your tree every season": "Larawan ng iyong puno bawat panahon", "A Coconut Box at first harvest": "Isang Coconut Box sa unang anihan",
+    "3 dwarf coconut trees side by side": "3 dwarf na niyog na magkakatabi", "Seasonal photos & farmer's note": "Mga larawan bawat panahon at sulat ng magsasaka", "A family-size Coconut Box at first harvest": "Pampamilyang Coconut Box sa unang anihan",
     // tree section
     "My": "Ang aking", "coconut tree": "puno ng niyog",
     "Your little friend, its stage, its season and today's weather on the farm.": "Ang iyong munting kaibigan, ang yugto nito, ang panahon at ang lagay ng panahon ngayon sa sakahan.",
@@ -38,15 +38,15 @@
     "First flowers": "Unang bulaklak", "The first flower spike opens — the bees are visiting!": "Bumuka na ang unang bulaklak — dinadalaw na ng mga bubuyog!",
     "Buko season": "Panahon ng buko", "Young green coconuts are filling with sweet coconut water.": "Napupuno ng matamis na sabaw ang mga batang buko.",
     "First harvest!": "Unang anihan!", "The first mature coconuts are picked by hand.": "Kinukuha sa kamay ang mga unang hinog na niyog.",
-    "Treat box shipped": "Naipadala ang pasalubong", "Your coconut treat box is on its way. From now on, a harvest every 45 days, for decades!": "Papunta na sa iyo ang kahon ng pasalubong. Mula ngayon, may ani bawat 45 araw, sa loob ng maraming dekada!",
+    "Coconut Box shipped": "Naipadala ang Coconut Box", "Your Coconut Box is on its way. From now on, a harvest every 45 days, for decades!": "Papunta na sa iyo ang iyong Coconut Box. Mula ngayon, may ani bawat 45 araw, sa loob ng maraming dekada!",
     "So much love today! Come back tomorrow 💛": "Ang daming pagmamahal ngayon! Balik ka bukas 💛",
     "{n} cuddle left today": "{n} lambing pa ngayong araw", "{n} cuddles left today": "{n} lambing pa ngayong araw",
     "Dwarf coconut": "Dwarf na niyog", "Tree {n} of {t}": "Puno {n} sa {t}",
     "Road to harvest": "Papunta sa anihan", "Happiness": "Saya", "days old": "araw na", "height": "taas", "fronds": "palapa",
     "⏳ Time machine": "⏳ Time machine", "Today": "Ngayon", "Journey": "Paglalakbay",
     "small": "maliit na", "classic": "", "family-size": "pampamilyang",
-    "📦 Your {q} coconut treat box: first harvest around {h}, shipped around {s}. After that, your palm gives coconuts every 45 days for decades.":
-      "📦 Ang iyong {q} kahon ng pasalubong: unang anihan bandang {h}, ipadadala bandang {s}. Pagkatapos, mamumunga ang iyong niyog bawat 45 araw sa loob ng maraming dekada.",
+    "📦 Your {q} Coconut Box: first harvest around {h}, shipped around {s}. After that, your palm gives coconuts every 45 days for decades.":
+      "📦 Ang iyong {q} Coconut Box: unang anihan bandang {h}, ipadadala bandang {s}. Pagkatapos, mamumunga ang iyong niyog bawat 45 araw sa loob ng maraming dekada.",
     "Season on the farm": "Panahon sa sakahan", "Weather in {p}": "Lagay ng panahon sa {p}", "Loading the farm's weather…": "Kinukuha ang lagay ng panahon sa sakahan…",
     "Rename": "Palitan ang pangalan", "Close demo": "Isara ang demo", "Start over": "Magsimula muli",
     "New name for your coconut tree:": "Bagong pangalan ng iyong puno ng niyog:", "Remove this tree from this browser?": "Alisin ang punong ito sa browser na ito?",
