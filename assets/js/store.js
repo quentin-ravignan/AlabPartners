@@ -13,8 +13,8 @@
   const SHEET_KEY = "lp-sheet-id";
 
   const TABS = {
-    Projects: ["id", "name", "client", "country", "donor", "status", "start", "end", "budget", "currency", "progress", "notes"],
-    Finances: ["id", "date", "type", "category", "project", "label", "amount", "currency", "status"],
+    Projects: ["id", "name", "client", "country", "donor", "status", "start", "end", "budget", "currency", "progress", "notes", "dailyRate", "days", "daysYear", "perDiem"],
+    Finances: ["id", "date", "type", "category", "project", "label", "amount", "currency", "status", "usd"],
     Tenders: ["id", "title", "funder", "url", "country", "deadline", "status", "next", "notes", "added", "source"],
     Talents: ["id", "name", "headline", "expertise", "country", "languages", "email", "phone", "linkedin", "source", "summary", "rating", "added"],
   };
@@ -101,6 +101,12 @@
     }
     localStorage.setItem(SHEET_KEY, id);
     const meta = await api(SH + id + "?fields=sheets.properties");
+    // make sure every tab's header row has all current columns
+    try {
+      const heads = await api(SH + id + "/values:batchGet?" + Object.keys(TABS).map((t) => "ranges=" + encodeURIComponent(t + "!1:1")).join("&"));
+      const fix = Object.keys(TABS).map((t, i) => [t, (heads.valueRanges[i].values || [[]])[0]]).filter(([t, h]) => h.length && h.join() !== TABS[t].join() && TABS[t].slice(0, h.length).join() === h.join());
+      if (fix.length) await api(SH + id + "/values:batchUpdate", { method: "POST", body: JSON.stringify({ valueInputOption: "RAW", data: fix.map(([t]) => ({ range: `${t}!A1`, values: [TABS[t]] })) }) });
+    } catch (e) { if (e.code === "auth") throw e; }
     // add any tab missing from an older sheet
     const have = meta.sheets.map((s) => s.properties.title);
     const missing = Object.keys(TABS).filter((t) => !have.includes(t));
@@ -138,6 +144,14 @@
         { method: "POST", body: JSON.stringify({ values: [TABS[t].map((h) => String(obj[h] ?? ""))] }) });
       this.data[t].push(obj);
       return obj;
+    },
+    async addMany(t, list) {
+      if (!list.length) return [];
+      list = list.map((o) => ({ ...o, id: o.id || uid() }));
+      if (!demo) await api(SH + this.sheetId + "/values/" + encodeURIComponent(t + "!A1") + ":append?valueInputOption=RAW&insertDataOption=INSERT_ROWS",
+        { method: "POST", body: JSON.stringify({ values: list.map((o) => TABS[t].map((h) => String(o[h] ?? ""))) }) });
+      this.data[t].push(...list);
+      return list;
     },
     async update(t, obj) {
       const i = this.data[t].findIndex((o) => o.id === obj.id);

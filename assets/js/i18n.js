@@ -93,6 +93,34 @@
     "Op-eds on early-grade reading, teacher licensure and the learning crisis, and media appearances on women in leadership.":
       "Mga op-ed tungkol sa pagbasa sa unang baitang, lisensya ng mga guro at krisis sa pagkatuto, at mga panayam sa media tungkol sa kababaihan sa pamumuno.",
     "Read the columns →": "Basahin ang mga kolum →",
+    // featured
+    "Featured engagement · Department of Education": "Tampok na proyekto · Kagawaran ng Edukasyon",
+    "A ten-year roadmap to reform how the Philippines assesses learning.": "Isang sampung-taong roadmap para baguhin kung paano sinusukat ng Pilipinas ang pagkatuto.",
+    "The Basic Education Assessment (BEA) Reform Roadmap 2025–2035, presented by Love at DepEd's National Planning Conference in Butuan City in February 2026.":
+      "Ang Basic Education Assessment (BEA) Reform Roadmap 2025–2035, na iniharap ni Love sa National Planning Conference ng DepEd sa Butuan City noong Pebrero 2026.",
+    "The challenge": "Ang hamon",
+    "Too many national assessments, almost all of them low-stakes.": "Napakaraming pambansang pagsusulit, halos lahat ay low-stakes.",
+    "Test results rarely translated into teaching and learning reforms.": "Bihirang humantong ang resulta ng pagsusulit sa reporma sa pagtuturo at pagkatuto.",
+    "Assessments not aligned with one another, nor clearly with the K-12 curriculum.": "Hindi magkakaugnay ang mga pagsusulit, at hindi malinaw ang pagkakatugma sa K-12 curriculum.",
+    "A Bureau with limited capacity, and low public trust in test validity and in the K-12 diploma.": "Limitado ang kakayahan ng Bureau, at mababa ang tiwala ng publiko sa bisa ng mga pagsusulit at sa K-12 diploma.",
+    "Our approach": "Ang aming pamamaraan",
+    "Built on the findings of EdCom II, extensive consultations and comparative research, with a clear theory of change: a stronger Bureau, modernized and institutionalized assessments, and a world-class system — so that the K-12 diploma truly certifies knowledge and a culture of assessment drives better education governance.":
+      "Batay sa mga natuklasan ng EdCom II, malawak na konsultasyon at paghahambing na pananaliksik, na may malinaw na theory of change: mas malakas na Bureau, moderno at institusyonalisadong pagsusulit, at isang world-class na sistema — upang tunay na patunayan ng K-12 diploma ang kaalaman at maging gabay ng mas mahusay na pamamahala sa edukasyon ang kultura ng pagsusuri.",
+    "Basecamp 1 · BEA 2.0": "Basecamp 1 · BEA 2.0",
+    "National assessment architecture and framework, communication and transparency policy, research partnerships with PIDS, staff training and a move from pen-and-paper to computer-based testing.":
+      "Pambansang arkitektura at balangkas ng pagsusuri, polisiya sa komunikasyon at transparency, research partnership sa PIDS, pagsasanay ng kawani at paglipat mula papel tungo sa computer-based testing.",
+    "Basecamp 2 · Institutionalization": "Basecamp 2 · Institusyonalisasyon",
+    "Decentralized test administration, computer-adaptive testing, a communications and MEL unit, and a feasibility study for an independent national assessment agency.":
+      "Desentralisadong pangangasiwa ng pagsusulit, computer-adaptive testing, isang yunit para sa komunikasyon at MEL, at feasibility study para sa isang malayang pambansang ahensya ng pagsusuri.",
+    "Basecamp 3 · A new assessment culture": "Basecamp 3 · Bagong kultura ng pagsusuri",
+    "A world-class national agency for learning assessment and research, AI-powered item development and analysis, and assessment data used in national planning.":
+      "Isang world-class na pambansang ahensya para sa pagsusuri ng pagkatuto at pananaliksik, AI sa paggawa at pagsusuri ng mga tanong, at datos ng pagsusuri na ginagamit sa pambansang pagpaplano.",
+    "Strategy · DepEd · 2025–2026": "Estratehiya · DepEd · 2025–2026",
+    "Basic Education Assessment Reform Roadmap 2025–2035": "Basic Education Assessment Reform Roadmap 2025–2035",
+    "A three-phase roadmap to build a modern, trusted national learning assessment system, presented at DepEd's 2026 National Planning Conference.":
+      "Isang roadmap na may tatlong yugto para bumuo ng moderno at mapagkakatiwalaang pambansang sistema ng pagsusuri ng pagkatuto, iniharap sa 2026 National Planning Conference ng DepEd.",
+    "Read the story ↑": "Basahin ang kuwento ↑",
+    "Department of Education": "Kagawaran ng Edukasyon",
     // partners
     "Partners & network": "Mga katuwang at network",
     "Organizations we have worked with.": "Mga organisasyong nakatrabaho namin.",
@@ -114,6 +142,7 @@
     // footer
     "Alab Partners · Education & human capital consulting": "Alab Partners · Konsultasyon sa edukasyon at human capital",
     "Private workspace": "Pribadong workspace",
+    "Founder": "Tagapagtatag",
     // head
     "Alab Partners — Education & human capital consulting": "Alab Partners — Konsultasyon sa edukasyon at human capital",
   };
