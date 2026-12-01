@@ -114,7 +114,11 @@ section { padding: 80px 0; }
 /* cam */
 .cam-zone { background: #0f2f33; color: #e9fbf8; }
 .cam { position: relative; border-radius: 22px; overflow: hidden; border: 6px solid #1d4a4f; box-shadow: 0 30px 60px rgba(0,0,0,.4); background: #000; }
+.cam video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .cam canvas { display: block; width: 100%; aspect-ratio: 16 / 9; }
+.cam.has-video canvas { position: absolute; inset: 0; height: 100%; }
+.cam:not(.has-video) video { display: none; }
+.credit { font-size: .78rem; color: #7fb3ad; margin: 8px 0 0; } .credit a { color: #b5e3dd; }
 .cam-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 14px; color: #9fd3cd; font-size: .95rem; }
 .cam-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 .cam-btns button { background: #1d4a4f; color: #e9fbf8; border: 0; border-radius: 999px; padding: 7px 14px; font: 500 .9rem "Fredoka"; cursor: pointer; }
@@ -212,7 +216,8 @@ footer .logo { color: #fff; }
 <section id="cam" class="cam-zone">
   <div class="wrap">
     <div class="center"><h2 style="color:#fff">Plantation <span class="script" style="color:var(--sun)">live cam</span></h2><p class="sub" style="color:#9fd3cd">The farm right now, at Philippine time. Rain, sun or starry night — it follows the real day.</p></div>
-    <div class="cam"><canvas id="camCanvas" width="1280" height="720" aria-label="Live view of the dwarf coconut farm (demo)"></canvas></div>
+    <div class="cam"><video id="camVideo" autoplay muted loop playsinline preload="auto" poster="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Coconut_Plantation.webm/1280px--Coconut_Plantation.webm.jpg" aria-hidden="true"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/7/77/Coconut_Plantation.webm/Coconut_Plantation.webm.720p.vp9.webm" type="video/webm"></video><canvas id="camCanvas" width="1280" height="720" aria-label="Live view of the coconut farm (demo)"></canvas></div>
+    <p class="credit">Video: “Coconut Plantation” by <a href="https://commons.wikimedia.org/wiki/User:Andikan_Efiok_Eduok" target="_blank" rel="noopener">Andikan Efiok Eduok</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Coconut_Plantation.webm" target="_blank" rel="noopener">Wikimedia Commons</a> — stand-in footage until the farm's own camera is installed.</p>
     <div class="cam-meta"><span id="camInfo">CAM 02 · Barangay Nato, Esperanza, Agusan del Sur</span>
       <div class="cam-btns" id="camBtns"><button data-cam="live" class="on">Live</button><button data-cam="day">Sunny day</button><button data-cam="rain">Monsoon rain</button><button data-cam="night">Night</button></div></div>
   </div>
@@ -226,7 +231,7 @@ footer .logo { color: #fff; }
       <details><summary>How long until the first coconuts?</summary><p>A dwarf coconut palm usually flowers after about two and a half years, and its first coconuts are ready around three to four years after planting. Then it gives a new harvest roughly every 45 days.</p></details>
       <details><summary>Which seasons does my tree go through?</summary><p>Agusan del Sur has no real dry season: it rains all year, most heavily from November to January. February to May is sunnier, and June to October is warm with showers. Mindanao is mostly outside the typhoon belt.</p></details>
       <details><summary>Where exactly is the farm?</summary><p>In Barangay Nato, Esperanza, Agusan del Sur, on Mindanao island: a 1.25-hectare family farm planted with 231 dwarf coconut trees.</p></details>
-      <details><summary>Is the camera really live?</summary><p>This preview shows a demo scene that follows the real time and weather on the farm. The real camera feed will replace it once the farm partner is on board.</p></details>
+      <details><summary>Is the camera really live?</summary><p>Not yet: for now it plays real footage of a coconut farm, with the real time and weather of Esperanza on top. The farm's own camera will replace it once it is installed.</p></details>
     </div>
   </div>
 </section>

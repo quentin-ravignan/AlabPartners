@@ -88,6 +88,8 @@
     "In Barangay Nato, Esperanza, Agusan del Sur, on Mindanao island: a 1.25-hectare family farm planted with 231 dwarf coconut trees.":
       "Sa Barangay Nato, Esperanza, Agusan del Sur, sa isla ng Mindanao: isang pampamilyang sakahan na 1.25 ektarya, tinamnan ng 231 dwarf na niyog.",
     "Is the camera really live?": "Totoong live ba ang camera?",
+    "Not yet: for now it plays real footage of a coconut farm, with the real time and weather of Esperanza on top. The farm's own camera will replace it once it is installed.":
+      "Hindi pa: sa ngayon, totoong video ng isang niyugan ang ipinapakita, kasama ang totoong oras at lagay ng panahon sa Esperanza. Papalitan ito ng sariling camera ng sakahan kapag naikabit na.",
     "This preview shows a demo scene that follows the real time and weather on the farm. The real camera feed will replace it once the farm partner is on board.":
       "Isang demo na eksena ang ipinapakita rito na sumusunod sa totoong oras at lagay ng panahon sa sakahan. Papalitan ito ng totoong camera kapag handa na ang sakahan.",
     "Made with 💛 in the Philippines · an Alab Partners project · prototype": "Gawa nang may 💛 sa Pilipinas · proyekto ng Alab Partners · prototype",
