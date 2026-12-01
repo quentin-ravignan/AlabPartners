@@ -221,6 +221,14 @@
 
   /* ---------------- live cam (canvas scene) ---------------- */
   const cv = $("#camCanvas"), ctx = cv.getContext("2d"), W = cv.width, Hh = cv.height;
+  /* real footage under a transparent overlay; if the video cannot play, the drawn scene is used */
+  const vid = $("#camVideo");
+  let videoOk = false;
+  if (vid) {
+    vid.addEventListener("playing", () => { videoOk = true; cv.parentElement.classList.add("has-video"); });
+    vid.addEventListener("error", () => { videoOk = false; cv.parentElement.classList.remove("has-video"); }, true);
+    vid.play?.().catch(() => {});
+  }
   let camMode = "live";
   $$("#camBtns button").forEach((b) => b.addEventListener("click", () => { camMode = b.dataset.cam; $$("#camBtns button").forEach((x) => x.classList.toggle("on", x === b)); }));
   const rnd = (i) => { const x = Math.sin(i * 999.13) * 43758.5453; return x - Math.floor(x); };
@@ -270,6 +278,12 @@
     if (camMode === "day") { hr = 11; rainy = false; } else if (camMode === "rain") { hr = 15; rainy = true; } else if (camMode === "night") { hr = 23; rainy = false; }
     const sunUp = hr >= 6 && hr <= 18, dayT = sunUp ? Math.sin(((hr - 6) / 12) * Math.PI) : 0;
     const dusk = sunUp ? Math.max(0, 1 - dayT * 3) : 0, dark = !sunUp;
+    if (videoOk) {
+      ctx.clearRect(0, 0, W, Hh);
+      if (dusk > 0.15 && !dark) { ctx.fillStyle = `rgba(255,120,60,${(dusk * 0.28).toFixed(2)})`; ctx.fillRect(0, 0, W, Hh); }
+      if (rainy) { ctx.fillStyle = "rgba(70,90,105,.28)"; ctx.fillRect(0, 0, W, Hh); }
+    }
+    if (!videoOk) {
     // sky
     const g = ctx.createLinearGradient(0, 0, 0, Hh * .6);
     if (dark) { g.addColorStop(0, "#0b1430"); g.addColorStop(1, "#1d2c55"); }
@@ -302,9 +316,11 @@
     // birds
     if (!dark && !rainy) { ctx.strokeStyle = "#233"; ctx.lineWidth = 2; for (let i = 0; i < 3; i++) { const bx = ((t * 40 + i * 70) % (W + 200)) - 100, by = 140 + i * 18 + Math.sin(t * 2 + i) * 8, w = Math.sin(t * 8 + i) * 6;
       ctx.beginPath(); ctx.moveTo(bx - 10, by - w); ctx.quadraticCurveTo(bx - 4, by - 6, bx, by); ctx.quadraticCurveTo(bx + 4, by - 6, bx + 10, by - w); ctx.stroke(); } }
+    }
     // rain
     if (rainy) { ctx.strokeStyle = "rgba(200,220,235,.55)"; ctx.lineWidth = 1.5; ctx.beginPath(); drops.forEach((d) => { const y = (d.y + t * d.v) % Hh, x = (d.x - t * 60) % W; ctx.moveTo((x + W) % W, y); ctx.lineTo((x + W) % W - 4, y + 18); }); ctx.stroke(); ctx.fillStyle = "rgba(90,110,120,.15)"; ctx.fillRect(0, 0, W, Hh); }
-    if (dark) { ctx.fillStyle = "rgba(10,30,60,.25)"; ctx.fillRect(0, 0, W, Hh); }
+    if (dark) { ctx.fillStyle = videoOk ? "rgba(6,14,40,.72)" : "rgba(10,30,60,.25)"; ctx.fillRect(0, 0, W, Hh);
+      if (videoOk) for (let i = 0; i < 70; i++) { ctx.fillStyle = `rgba(255,255,255,${.3 + .5 * Math.abs(Math.sin(t + i))})`; ctx.fillRect(rnd(i) * W, rnd(i + 7) * Hh * .3, 2, 2); } }
     // camera overlay
     ctx.drawImage(noise, (t * 97) % 256 - 256, (t * 53) % 256 - 256, W + 512, Hh + 512);
     const vg = ctx.createRadialGradient(W / 2, Hh / 2, Hh * .4, W / 2, Hh / 2, Hh * .95); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.45)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, Hh);
