@@ -98,7 +98,7 @@
 
   const KEY = "alab-lang";
   let lang = "en";
-  try { lang = localStorage.getItem(KEY) || (/^(fil|tl)\b/i.test(navigator.language) ? "fil" : "en"); } catch (e) {}
+  try { lang = localStorage.getItem(KEY) || "en"; } catch (e) {}
 
   const fill = (s, v) => (v ? s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m)) : s);
   window.LB_T = (s, v) => fill(lang === "fil" && s in FIL ? FIL[s] : s, v).replace(/ {2,}/g, " ");
