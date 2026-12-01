@@ -15,11 +15,18 @@ window.LP_CONFIG = {
      2. Authorized JavaScript origins: https://quentin-ravignan.github.io
         (and http://localhost:8765 for local tests).
      3. Enable "Google Sheets API" and "Google Drive API" in the same project.
-     4. Paste the client ID below.
-     Only the Google accounts listed in allowedEmails can open the workspace.
+     4. OAuth consent screen: keep it in "Testing" and add Love's and
+        Quentin's Google addresses as test users.
+     5. Paste the client ID below.
+     6. Love signs in first (the sheet is created in her Drive), clicks
+        "Share workspace" to add Quentin, and the sheet ID goes in sheetId.
+     Only the Google accounts in allowedEmails / allowedHashes can open the workspace.
      Private data (projects, finances, talents) lives in a Google Sheet created
      in Love's own Drive on first sign-in — never in this public repository. */
   googleClientId: "",
+  /* ID of the shared workspace Google Sheet (from its URL, or from the
+     "Share workspace" window). Empty = each account gets its own sheet. */
+  sheetId: "",
   allowedEmails: [
     // "someone@gmail.com"  (plain addresses also work, but they are public here)
   ],

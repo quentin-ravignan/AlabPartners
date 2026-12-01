@@ -57,9 +57,10 @@
       <div class="shell"><aside class="side"><a class="brand" href="../">${LOGO}</a>
         ${PAGES.map(([k, i, t]) => `<a class="nav" href="#${k}" data-k="${k}"><span class="i">${i}</span>${t}</a>`).join("")}
         <div class="who">${user.picture ? `<img src="${esc(user.picture)}" alt="" referrerpolicy="no-referrer">` : ""}<div><div>${esc(user.name || user.email)}</div>
-        ${S.url ? `<a href="${S.url}" target="_blank" rel="noopener" style="color:#9fb0c8;font-size:.78rem">Open data sheet ↗</a><br>` : ""}<button id="signout">${S.demo ? "Exit demo" : "Sign out"}</button></div></div>
+        ${S.url ? `<a href="${S.url}" target="_blank" rel="noopener" style="color:#9fb0c8;font-size:.78rem">Open data sheet ↗</a><br>` : ""}<button id="shareBtn">👥 Share workspace</button><br><button id="signout">${S.demo ? "Exit demo" : "Sign out"}</button></div></div>
       </aside><main class="main" id="page"></main></div>`;
     $("#signout").addEventListener("click", () => (S.demo ? (location.href = location.pathname) : S.signOut()));
+    $("#shareBtn").addEventListener("click", shareDialog);
     addEventListener("hashchange", route);
     route();
   }
@@ -70,6 +71,29 @@
     const el = $("#page"); el.innerHTML = "";
     Promise.resolve(p[3](el)).catch((e) => { el.innerHTML = `<div class="notice err">${esc(e.message)}</div>`; if (e.code === "auth") gate(null, e.message); });
     scrollTo(0, 0);
+  }
+
+  /* ======================= sharing ======================= */
+  async function shareDialog() {
+    const id = S.sheetId || "demo-sheet-id";
+    const list = S.demo ? [{ emailAddress: "love@alabpartners.com", role: "owner" }] : await S.people().catch(() => null);
+    const rows = list === null ? `<p class="small muted">Only the owner of the sheet can see who has access.</p>`
+      : list.map((p) => `<li>${esc(p.emailAddress || p.displayName || "")} <span class="muted small">· ${esc(p.role)}</span></li>`).join("");
+    modal(`<h2>👥 Share the workspace</h2>
+      <p class="muted">Everyone works on the same Google Sheet. Add a teammate's Google address: they get an email from Google and can sign in here.</p>
+      <form class="form" id="shareForm"><label class="full">Google email<input name="email" type="email" required placeholder="name@gmail.com"></label>
+      <div class="actions"><span></span><button class="btn accent" type="submit">Share</button></div></form>
+      <h3 style="margin-top:18px">Who has access</h3><ul class="small">${rows}</ul>
+      <p class="small muted" style="margin-top:14px">Workspace sheet ID: <code>${esc(id)}</code>${C.sheetId ? " (shared workspace)" : "<br>Send this ID to Quentin so it is set in config.js: then every allowed account opens this same sheet."}</p>
+      <p class="small muted">The person must also be on the workspace's allowed list.</p>`, (root, close) => {
+      $("#shareForm", root).addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = e.target.email.value.trim(), b = e.target.querySelector("[type=submit]");
+        if (S.demo) { close(); return toast("Demo: " + email + " would be added"); }
+        b.disabled = true;
+        try { await S.share(email); close(); toast("Shared with " + email); } catch (er) { alert(er.message); b.disabled = false; }
+      });
+    });
   }
 
   /* ======================= modal form ======================= */
