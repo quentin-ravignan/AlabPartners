@@ -123,9 +123,9 @@ tr.click { cursor: pointer; } tr.click:hover td { background: #faf8f4; }
 .search-links a:hover { border-color: var(--accent); }
 .search-links a small { display: block; color: var(--muted); font-size: .78rem; margin-top: 2px; }
 
-/* banana teaser */
-.banana-hero { border-radius: 22px; overflow: hidden; background: linear-gradient(160deg, #ffd56b 0%, #ff9a6b 45%, #3cc6c0 100%); color: #173b3a; padding: 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; }
-.banana-hero h2 { font-size: 2.2rem; }
+/* Cocolove teaser */
+.cocolove-hero { border-radius: 22px; overflow: hidden; background: linear-gradient(160deg, #ffd56b 0%, #ff9a6b 45%, #3cc6c0 100%); color: #173b3a; padding: 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; }
+.cocolove-hero h2 { font-size: 2.2rem; }
 
 /* modal & forms */
 .modal { position: fixed; inset: 0; background: rgba(18, 35, 61, .45); display: grid; place-items: center; padding: 16px; z-index: 50; }
@@ -146,7 +146,7 @@ tr.click { cursor: pointer; } tr.click:hover td { background: #faf8f4; }
   .side a.nav { white-space: nowrap; padding: 8px 10px; font-size: .88rem; }
   .main { padding: 18px 16px 50px; }
   .kpis, .kpis.kpis-5 { grid-template-columns: 1fr 1fr; }
-  .two, .aide, .banana-hero { grid-template-columns: 1fr; }
+  .two, .aide, .cocolove-hero { grid-template-columns: 1fr; }
   .form { grid-template-columns: 1fr; }
 }
 

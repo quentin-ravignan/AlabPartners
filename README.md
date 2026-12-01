@@ -4,7 +4,7 @@ Site of Alab Partners (Love Basillote) — education & human capital consulting 
 
 - `index.html` — public one-pager (what we do, founder, selected work, partners, contact)
 - `espace/` — private workspace (Google sign-in, Love and Quentin): Projects, Finances (Excel import of the tracking workbook + charts), Tenders & calls, Talent pool, Cocolove
-- Cocolove (coconut-tree sponsorship) now lives in its own repository: https://github.com/quentin-ravignan/Cocolove — `coconut/` and `banana/` only redirect there
+- Cocolove (coconut-tree sponsorship) has its own repository: https://github.com/quentin-ravignan/Cocolove
 - `scripts/fetch_funding.py` + `.github/workflows/veille.yml` — daily scan of education tenders/calls in Asia → `data/funding.json` (public data only)
 
 ## Setup of the private workspace
