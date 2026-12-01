@@ -1,4 +1,4 @@
-/* Love Coconut — sponsor a dwarf coconut tree on a family farm in Barangay Nato,
+/* Cocolove — sponsor a dwarf coconut tree on a family farm in Barangay Nato,
    Esperanza, Agusan del Sur (Mindanao): 1.25 ha, 231 dwarf coconut trees.
    Prototype: adoption stored in this browser only; payment is simulated.
    Weather: Open-Meteo (free, no key) for Esperanza. */
@@ -348,8 +348,8 @@
     }).addTo(map);
     map.fitBounds([[4.6, 116.9], [20.9, 126.8]]);
     const icon = L.divIcon({ className: "", html: '<div class="farm-dot"></div>', iconSize: [18, 18], iconAnchor: [9, 9] });
-    L.marker([FARM.lat, FARM.lon], { icon, title: "Love Coconut farm" }).addTo(map)
-      .bindTooltip("🌴 <span>" + T("Love Coconut farm") + "</span>", { permanent: true, direction: "left", offset: [-12, 0], className: "farm-label" });
+    L.marker([FARM.lat, FARM.lon], { icon, title: "Cocolove farm" }).addTo(map)
+      .bindTooltip("🌴 <span>" + T("Cocolove farm") + "</span>", { permanent: true, direction: "left", offset: [-12, 0], className: "farm-label" });
     map.on("click", () => map.scrollWheelZoom.enable());
   })();
 

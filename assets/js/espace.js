@@ -1,4 +1,4 @@
-/* Alab Partners private workspace — pages: Projects, Finances, Tenders, Talent pool, Love Banana. */
+/* Alab Partners private workspace — pages: Projects, Finances, Tenders, Talent pool, Cocolove. */
 (function () {
   const C = window.LP_CONFIG, S = window.LP_STORE;
   const $ = (s, r = document) => r.querySelector(s);
@@ -20,11 +20,11 @@
   async function boot() {
     if (S.demo) return start({ name: "Demo", email: "demo mode" });
     const s = S.session();
-    if (s && S.allowed(s.email)) return start(s);
+    if (s && (await S.allowed(s.email))) return start(s);
     gate(s);
   }
-  function gate(s, err) {
-    const denied = s && !S.allowed(s.email);
+  async function gate(s, err) {
+    const denied = s && !(await S.allowed(s.email));
     let body;
     if (denied) body = `<div class="notice err">The account <strong>${esc(s.email)}</strong> has no access to this workspace.</div><button class="btn ghost" id="out">Use another account</button>`;
     else body = `<p class="muted">Sign in with your Google account to open your workspace.</p><button class="btn-google" id="in">${GOOGLE}<span>Sign in with Google</span></button>`;
@@ -35,7 +35,7 @@
     $("#in")?.addEventListener("click", async (e) => {
       if (!C.googleClientId) return gate(null, "Google sign-in is almost ready: the Google client ID and Love's Gmail address still need to be added in assets/js/config.js.");
       e.currentTarget.disabled = true;
-      try { const ss = await S.signIn(); ss && S.allowed(ss.email) ? start(ss) : gate(ss); } catch (er) { gate(null, er.message); }
+      try { const ss = await S.signIn(); ss && (await S.allowed(ss.email)) ? start(ss) : gate(ss); } catch (er) { gate(null, er.message); }
     });
   }
   async function start(user) {
@@ -50,7 +50,7 @@
     ["finances", "💰", "Finances", pageFinances],
     ["tenders", "🔎", "Tenders & calls", pageTenders],
     ["talents", "🧑‍🏫", "Talent pool", pageTalents],
-    ["coconut", "🥥", "Love Coconut", pageBanana],
+    ["coconut", "🥥", "Cocolove", pageBanana],
   ];
   function shell(user) {
     app.innerHTML = `${S.demo ? `<div class="demo-banner">Demo mode — fictional data, nothing is saved</div>` : ""}
@@ -576,11 +576,11 @@
     });
   }
 
-  /* ======================= Love Banana ======================= */
+  /* ======================= Cocolove ======================= */
   function pageBanana(el) {
-    el.innerHTML = `<div class="banana-hero"><div><p style="font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px">Side project</p><h2>Love Coconut 🥥</h2>
+    el.innerHTML = `<div class="banana-hero"><div><p style="font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px">Side project</p><h2>Cocolove 🥥</h2>
       <p>Sponsor a dwarf coconut tree on the family farm in Barangay Nato, Esperanza, Agusan del Sur (1.25 ha, 231 trees): give it a name, follow it grow like a Tamagotchi — seasons, weather, first flowers, first harvest — and watch the farm live.</p>
-      <a class="btn" href="../coconut/" target="_blank" rel="noopener" style="background:#173b3a">Open Love Coconut ↗</a></div>
+      <a class="btn" href="../coconut/" target="_blank" rel="noopener" style="background:#173b3a">Open Cocolove ↗</a></div>
       <div style="font-size:9rem;text-align:center;line-height:1">🌴</div></div>
       <div class="card" style="margin-top:16px"><h3>Status</h3><p class="small muted" style="margin:0">Prototype: adoptions and payments are simulated in the visitor's browser; the live camera is a demo scene that follows the real time and weather in Esperanza. Plans: $1 (dried coconut), $5 (+ coconut water), $10 (+ coconut oil and a farm tour). To do: planting date of the 231 seedlings, payment provider.</p></div>`;
   }
