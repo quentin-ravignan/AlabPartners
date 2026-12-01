@@ -149,7 +149,7 @@
 
   const KEY = "alab-lang";
   let lang = "en";
-  try { lang = localStorage.getItem(KEY) || (/^(fil|tl)\b/i.test(navigator.language) ? "fil" : "en"); } catch (e) {}
+  try { lang = localStorage.getItem(KEY) || "en"; } catch (e) {}
 
   // collect every visible text node once, remembering its English text
   const nodes = [];
