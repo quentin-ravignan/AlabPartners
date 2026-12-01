@@ -30,8 +30,17 @@
     } catch (e) {}
     return null;
   }
-  function allowed(email) {
-    return (C.allowedEmails || []).map((x) => x.toLowerCase()).includes((email || "").toLowerCase());
+  /* An account may enter if its email is in allowedEmails, or if the SHA-256 of
+     the lower-cased email is in allowedHashes (keeps addresses out of the public repo). */
+  async function allowed(email) {
+    const e = (email || "").trim().toLowerCase();
+    if (!e) return false;
+    if ((C.allowedEmails || []).map((x) => x.toLowerCase()).includes(e)) return true;
+    try {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(e));
+      const h = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      return (C.allowedHashes || []).includes(h);
+    } catch (er) { return false; }
   }
   function loadGIS() {
     return new Promise((res, rej) => {

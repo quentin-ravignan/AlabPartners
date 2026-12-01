@@ -21,7 +21,13 @@ window.LP_CONFIG = {
      in Love's own Drive on first sign-in — never in this public repository. */
   googleClientId: "",
   allowedEmails: [
-    // "love.xxx@gmail.com"
+    // "someone@gmail.com"  (plain addresses also work, but they are public here)
+  ],
+  /* SHA-256 of each allowed email, lower-cased. To add someone, in a terminal:
+     printf '%s' 'name@example.com' | sha256sum */
+  allowedHashes: [
+    "d313df915e919bb0377a654fbc078f7561e791605dada2214e9f1112bd91e1b5", // Love
+    "26ac46e01744e1b6a6fab6911bdde6528d22635a28805a378884e604a627e38a", // Quentin
   ],
   sheetName: "Alab Partners — Private workspace",
 };

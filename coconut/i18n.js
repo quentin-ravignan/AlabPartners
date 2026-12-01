@@ -1,4 +1,4 @@
-/* Love Coconut — English / Filipino. The page is written in English; this file
+/* Cocolove — English / Filipino. The page is written in English; this file
    holds the Filipino version, keyed by the English text ({x} = values filled in).
    Missing keys stay in English. Load BEFORE coconut.js. */
 (function () {
@@ -17,7 +17,7 @@
     "Good for the land": "Mabuti para sa lupa",
     "Coconut palms hold the soil with their roots, shade the ground and store carbon for decades.": "Hinahawakan ng ugat ng niyog ang lupa, nilililiman ang lupa at nag-iimbak ng carbon sa loob ng maraming dekada.",
     "Nothing goes to waste": "Walang nasasayang",
-    "Water, meat, oil, husk and shell: every part of the coconut has a use.": "Tubig, laman, langis, bunot at bao: may silbi ang bawat bahagi ng niyog.", "Love Coconut farm": "Sakahan ng Love Coconut",
+    "Water, meat, oil, husk and shell: every part of the coconut has a use.": "Tubig, laman, langis, bunot at bao: may silbi ang bawat bahagi ng niyog.", "Cocolove farm": "Sakahan ng Cocolove",
     "The farm in Barangay Nato, Esperanza, Agusan del Sur, Mindanao. Zoom in to fly closer.": "Ang sakahan sa Barangay Nato, Esperanza, Agusan del Sur, Mindanao. Mag-zoom para lumapit.",
     "Your dwarf coconut tree grows on a family farm in Barangay Nato, Esperanza, Agusan del Sur, on Mindanao island — 231 young palms, and one of them is yours.":
       "Lumalaki ang iyong dwarf na niyog sa isang pampamilyang sakahan sa Barangay Nato, Esperanza, Agusan del Sur, sa isla ng Mindanao — 231 batang niyog, at isa roon ay sa iyo.",
@@ -100,7 +100,7 @@
     "This preview shows a demo scene that follows the real time and weather on the farm. The real camera feed will replace it once the farm partner is on board.":
       "Isang demo na eksena ang ipinapakita rito na sumusunod sa totoong oras at lagay ng panahon sa sakahan. Papalitan ito ng totoong camera kapag handa na ang sakahan.",
     "Made with 💛 in the Philippines · an Alab Partners project · prototype": "Gawa nang may 💛 sa Pilipinas · proyekto ng Alab Partners · prototype",
-    "Love Coconut — adopt a dwarf coconut tree in the Philippines": "Love Coconut — mag-ampon ng dwarf na niyog sa Pilipinas",
+    "Cocolove — adopt a dwarf coconut tree in the Philippines": "Cocolove — mag-ampon ng dwarf na niyog sa Pilipinas",
   };
 
   const KEY = "alab-lang";
