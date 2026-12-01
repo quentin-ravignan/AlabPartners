@@ -229,8 +229,9 @@
     vid.addEventListener("error", () => { videoOk = false; cv.parentElement.classList.remove("has-video"); }, true);
     vid.play?.().catch(() => {});
   }
-  let camMode = "live";
-  $$("#camBtns button").forEach((b) => b.addEventListener("click", () => { camMode = b.dataset.cam; $$("#camBtns button").forEach((x) => x.classList.toggle("on", x === b)); }));
+  let camMode = "day"; /* sunny by default; Live follows the real weather */
+  const camBox = cv.parentElement;
+  $$("#camBtns button").forEach((b) => b.addEventListener("click", () => { camMode = b.dataset.cam; camBox.classList.toggle("sunny", camMode === "day"); $$("#camBtns button").forEach((x) => x.classList.toggle("on", x === b)); }));
   const rnd = (i) => { const x = Math.sin(i * 999.13) * 43758.5453; return x - Math.floor(x); };
   const manilaHour = () => { const p = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Manila", hour: "numeric", minute: "numeric", second: "numeric", hour12: false }).formatToParts(new Date()); const g = (t) => +p.find((x) => x.type === t).value; return (g("hour") % 24) + g("minute") / 60 + g("second") / 3600; };
   const lerp = (a, b, t) => a + (b - a) * t;
