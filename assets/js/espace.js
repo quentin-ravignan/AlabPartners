@@ -26,14 +26,14 @@
   function gate(s, err) {
     const denied = s && !S.allowed(s.email);
     let body;
-    if (!C.googleClientId) body = `<div class="notice"><strong>Google sign-in is not configured yet.</strong> Add <code>googleClientId</code> and Love's Gmail address in <code>assets/js/config.js</code>.</div>`;
-    else if (denied) body = `<div class="notice err">The account <strong>${esc(s.email)}</strong> has no access to this workspace.</div><button class="btn ghost" id="out">Use another account</button>`;
+    if (denied) body = `<div class="notice err">The account <strong>${esc(s.email)}</strong> has no access to this workspace.</div><button class="btn ghost" id="out">Use another account</button>`;
     else body = `<p class="muted">Sign in with your Google account to open your workspace.</p><button class="btn-google" id="in">${GOOGLE}<span>Sign in with Google</span></button>`;
     app.innerHTML = `<div class="gate"><div class="gate-card"><div class="gate-logo">${LOGO}</div>
       <h1>Private workspace</h1>${body}${err ? `<div class="notice err">${esc(err)}</div>` : ""}
       <p class="small muted" style="margin-top:22px"><a href="?demo">Preview with demo data</a> · <a href="../">Public site</a></p></div></div>`;
     $("#out")?.addEventListener("click", S.signOut);
     $("#in")?.addEventListener("click", async (e) => {
+      if (!C.googleClientId) return gate(null, "Google sign-in is almost ready: the Google client ID and Love's Gmail address still need to be added in assets/js/config.js.");
       e.currentTarget.disabled = true;
       try { const ss = await S.signIn(); ss && S.allowed(ss.email) ? start(ss) : gate(ss); } catch (er) { gate(null, er.message); }
     });
