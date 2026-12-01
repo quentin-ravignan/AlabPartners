@@ -338,5 +338,20 @@
   renderTree();
   getWeather();
   requestAnimationFrame(draw);
+  /* satellite map: the Philippines, with a dot on the farm (Esri World Imagery tiles via Leaflet) */
+  (function farmMap() {
+    const el = $("#farmMap");
+    if (!el || !window.L) return;
+    const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25, attributionControl: true });
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 17, attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics",
+    }).addTo(map);
+    map.fitBounds([[4.6, 116.9], [20.9, 126.8]]);
+    const icon = L.divIcon({ className: "", html: '<div class="farm-dot"></div>', iconSize: [18, 18], iconAnchor: [9, 9] });
+    L.marker([FARM.lat, FARM.lon], { icon, title: "Love Coconut farm" }).addTo(map)
+      .bindTooltip("🌴 <span>" + T("Love Coconut farm") + "</span>", { permanent: true, direction: "left", offset: [-12, 0], className: "farm-label" });
+    map.on("click", () => map.scrollWheelZoom.enable());
+  })();
+
   setInterval(() => { if (tree && $("#screen") && !document.hidden) $("#screen").innerHTML = plantSVG(tree, ageOf(tree)); }, 60000);
 })();
