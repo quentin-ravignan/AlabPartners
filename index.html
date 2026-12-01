@@ -18,6 +18,8 @@
       <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#12233d"/><path d="M20 6c1 6 9 9 9 18a9 9 0 0 1-18 0c0-6 4-8 5-12 2 3 2 5 4 6 1-4 0-8 0-12z" fill="none" stroke="#f3b23c" stroke-width="2.4" stroke-linecap="round"/><path d="M20 22c3 3 4 5 4 7a4 4 0 0 1-8 0c0-2 2-4 4-7z" fill="#e8664a"/></svg>
       Alab Partners
     </a>
+    <div class="nav-right">
+    <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fil">FIL</button></div>
     <button class="menu-btn" aria-label="Menu" aria-expanded="false" id="menuBtn">☰</button>
     <div class="nav-links" id="navLinks">
       <a href="#services">What we do</a>
@@ -25,6 +27,7 @@
       <a href="#work">Projects</a>
       <a href="#partners">Partners</a>
       <a class="btn btn-primary btn-sm" href="#contact">Contact</a>
+    </div>
     </div>
   </div>
 </nav>
@@ -182,6 +185,7 @@
 </footer>
 
 <script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
 <script>
   const C = window.LP_CONFIG;
   document.getElementById("year").textContent = new Date().getFullYear();
@@ -201,7 +205,7 @@
       location.href = `mailto:${C.email}?subject=${encodeURIComponent("[Alab Partners] " + f.get("topic"))}&body=${encodeURIComponent(body)}`;
     } else {
       navigator.clipboard?.writeText(body).catch(() => {});
-      document.getElementById("formNote").textContent = "Your message was copied — paste it in a LinkedIn message to Love.";
+      document.getElementById("formNote").textContent = ALAB_T("Your message was copied — paste it in a LinkedIn message to Love.");
       window.open(C.linkedin, "_blank", "noopener");
     }
   });
