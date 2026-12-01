@@ -2,13 +2,15 @@
    ---------------------------------------------------------------------------
    Sign-in: Google Identity Services (one pop-up gives identity + access to
    files this app creates in the user's Drive: scope drive.file).
-   Data: one Google Sheet "Alab Partners — Private workspace" created in the
-   signed-in user's own Drive. Nothing private is stored in the repository:
+   Data: one Google Sheet "Alab Partners — Private workspace", created in the
+   Drive of the first person who signs in. Once its ID is set in config.js
+   (sheetId) and it is shared with teammates (Share button), everyone opens
+   that same sheet (scope spreadsheets). Nothing private is stored in the repository:
    even someone bypassing the page check would only reach their own Drive.
    Demo mode (?demo): in-memory sample data, no Google account needed. */
 (function () {
   const C = window.LP_CONFIG;
-  const SCOPES = "openid email profile https://www.googleapis.com/auth/drive.file";
+  const SCOPES = "openid email profile https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets";
   const KEY = "lp-session";
   const SHEET_KEY = "lp-sheet-id";
 
@@ -85,13 +87,23 @@
     if (!s) { const e = new Error("Session expired, please sign in again."); e.code = "auth"; throw e; }
     const r = await fetch(url, { ...opts, headers: { Authorization: "Bearer " + s.token, "Content-Type": "application/json", ...(opts.headers || {}) } });
     if (r.status === 401) { localStorage.removeItem(KEY); const e = new Error("Session expired, please sign in again."); e.code = "auth"; throw e; }
-    if (!r.ok) throw new Error("Google error " + r.status + ": " + (await r.text()).slice(0, 200));
+    if (!r.ok) { const e = new Error("Google error " + r.status + ": " + (await r.text()).slice(0, 200)); e.status = r.status; throw e; }
     return r.json();
   }
   const SH = "https://sheets.googleapis.com/v4/spreadsheets/";
 
   async function findOrCreateSheet() {
-    let id = localStorage.getItem(SHEET_KEY);
+    /* shared workspace: everybody opens the sheet named in config.js */
+    if (C.sheetId) {
+      try { await api(SH + C.sheetId + "?fields=spreadsheetId"); }
+      catch (e) {
+        if (e.code === "auth") throw e;
+        if (e.status === 403 || e.status === 404) throw new Error("This Google account cannot open the shared workspace yet. Ask Love to add you with the “Share workspace” button, then sign in again.");
+        throw e;
+      }
+      localStorage.setItem(SHEET_KEY, C.sheetId);
+    }
+    let id = C.sheetId || localStorage.getItem(SHEET_KEY);
     if (id) {
       try { const m = await api(SH + id + "?fields=sheets.properties"); return { id, meta: m }; } catch (e) { if (e.code === "auth") throw e; id = null; }
     }
@@ -127,9 +139,25 @@
     return { id, meta };
   }
 
+  /* ---------------- sharing ---------------- */
+  async function share(email) {
+    const id = localStorage.getItem(SHEET_KEY);
+    if (!id) throw new Error("No workspace sheet yet.");
+    const msg = encodeURIComponent("You now have access to the Alab Partners private workspace: https://quentin-ravignan.github.io/AlabPartners/espace/");
+    return api(`https://www.googleapis.com/drive/v3/files/${id}/permissions?sendNotificationEmail=true&emailMessage=${msg}`, {
+      method: "POST", body: JSON.stringify({ role: "writer", type: "user", emailAddress: email.trim() }),
+    });
+  }
+  async function people() {
+    const id = localStorage.getItem(SHEET_KEY);
+    if (!id) return [];
+    try { return (await api(`https://www.googleapis.com/drive/v3/files/${id}/permissions?fields=permissions(emailAddress,role,displayName)`)).permissions || []; }
+    catch (e) { if (e.code === "auth") throw e; return null; }
+  }
+
   /* ---------------- Store ---------------- */
   const Store = {
-    demo, TABS, uid, session, allowed, signIn, signOut,
+    demo, TABS, uid, session, allowed, signIn, signOut, share, people,
     data: {}, sheetId: null, sheetIds: {},
     get url() { return this.sheetId ? "https://docs.google.com/spreadsheets/d/" + this.sheetId : ""; },
 
