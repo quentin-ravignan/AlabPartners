@@ -582,7 +582,7 @@
       <p>Sponsor a dwarf coconut tree on the family farm in Barangay Nato, Esperanza, Agusan del Sur (1.25 ha, 231 trees): give it a name, follow it grow like a Tamagotchi — seasons, weather, first flowers, first harvest — and watch the farm live.</p>
       <a class="btn" href="../coconut/" target="_blank" rel="noopener" style="background:#173b3a">Open Love Coconut ↗</a></div>
       <div style="font-size:9rem;text-align:center;line-height:1">🌴</div></div>
-      <div class="card" style="margin-top:16px"><h3>Status</h3><p class="small muted" style="margin:0">Prototype: adoptions and payments are simulated in the visitor's browser; the live camera is a demo scene that follows the real time and weather in Esperanza. To do: planting date of the 231 seedlings, contents of the Coconut Box, payment provider.</p></div>`;
+      <div class="card" style="margin-top:16px"><h3>Status</h3><p class="small muted" style="margin:0">Prototype: adoptions and payments are simulated in the visitor's browser; the live camera is a demo scene that follows the real time and weather in Esperanza. Plans: $1 (dried coconut), $5 (+ coconut water), $10 (+ coconut oil and a farm tour). To do: planting date of the 231 seedlings, payment provider.</p></div>`;
   }
 
   boot();
