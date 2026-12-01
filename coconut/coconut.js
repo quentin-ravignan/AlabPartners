@@ -14,7 +14,7 @@
      each sponsor's tree grows from the day it is adopted. */
   const PLANTED = null;
   const DAY = 864e5;
-  const PLANS = { sprout: ["Little Sprout", 3, "small"], bunch: ["Happy Palm", 5, "classic"], family: ["Coconut Family", 9, "family-size"] };
+  const PLANS = { sprout: ["Little Sprout", 1, "dried coconut"], bunch: ["Happy Palm", 5, "dried coconut + coconut water"], family: ["Coconut Family", 10, "dried coconut, coconut water + coconut oil"] };
 
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
   const save = (t) => { try { localStorage.setItem(KEY, JSON.stringify(t)); } catch (e) {} };
@@ -149,7 +149,7 @@
         <div class="stats"><div class="stat"><b>${d}</b><span>${T("days old")}</span></div><div class="stat"><b>${(heightOf(d) / 100).toFixed(1)} m</b><span>${T("height")}</span></div><div class="stat"><b>${leavesOf(d)}</b><span>${T("fronds")}</span></div></div>
         <div class="timemachine"><span>${T("⏳ Time machine")}</span><input type="range" min="0" max="1500" value="${d}" id="tm" aria-label="Preview another day"><button class="btn sm white" id="tmr">${T("Today")}</button></div></div>
       <div class="panel"><h3>${T("Journey")}</h3><ul class="timeline">${STAGES.map((x, k) => `<li class="${k < st ? "done" : k === st ? "now" : ""}"><span>${x[1]}</span><span>${T(x[2])}</span><span>${fmt(startOf(tree) + x[0] * DAY)}</span></li>`).join("")}</ul>
-        <p style="margin:12px 0 0">${T("📦 Your {q} Coconut Box: first harvest around {h}, shipped around {s}. After that, your palm gives coconuts every 45 days for decades.", { q: T(PLANS[tree.plan]?.[2] || ""), h: `<b>${fmt(harvest)}</b>`, s: `<b>${fmt(ship)}</b>` })}</p></div>
+        <p style="margin:12px 0 0">${T("📦 Your Coconut Box ({q}): first harvest around {h}, shipped around {s}. After that, your palm gives coconuts every 45 days for decades.", { q: T(PLANS[tree.plan]?.[2] || ""), h: `<b>${fmt(harvest)}</b>`, s: `<b>${fmt(ship)}</b>` })}</p></div>
       <div class="panel"><h3>${T("Season on the farm")}</h3><div class="seasons">${SEASONS.map((x, k) => `<div class="season ${k === curS ? "on" : ""}"><b>${x[0]}</b>${T(x[1])}<br><span style="color:#6d8b89">${T(x[2])}</span></div>`).join("")}</div></div>
       <div class="panel"><h3>${T("Weather in {p}", { p: FARM.name })}</h3><div id="wx">${T("Loading the farm's weather…")}</div></div>
       <p style="text-align:center;font-size:.9rem"><button class="btn sm white" id="rename">${T("Rename")}</button> <button class="btn sm white" id="release">${tree.demo ? T("Close demo") : T("Start over")}</button></p></div></div>`;
