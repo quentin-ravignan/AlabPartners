@@ -13,7 +13,7 @@
   const toast = (msg) => { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); };
   const app = $("#app");
 
-  const LOGO = `<svg viewBox="0 0 40 40" width="30" height="30" class="mark" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#12233d"/><path d="M20 6c1 6 9 9 9 18a9 9 0 0 1-18 0c0-6 4-8 5-12 2 3 2 5 4 6 1-4 0-8 0-12z" fill="none" stroke="#f3b23c" stroke-width="2.4" stroke-linecap="round"/><path d="M20 22c3 3 4 5 4 7a4 4 0 0 1-8 0c0-2 2-4 4-7z" fill="#e8664a"/></svg>`;
+  const LOGO = `<span class="wm" aria-hidden="true"><b>ALAB</b><span>PARTNERS</span></span>`;
   const GOOGLE = `<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.6 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>`;
 
   /* ======================= boot / gate ======================= */
@@ -29,7 +29,7 @@
     if (!C.googleClientId) body = `<div class="notice"><strong>Google sign-in is not configured yet.</strong> Add <code>googleClientId</code> and Love's Gmail address in <code>assets/js/config.js</code>.</div>`;
     else if (denied) body = `<div class="notice err">The account <strong>${esc(s.email)}</strong> has no access to this workspace.</div><button class="btn ghost" id="out">Use another account</button>`;
     else body = `<p class="muted">Sign in with your Google account to open your workspace.</p><button class="btn-google" id="in">${GOOGLE}<span>Sign in with Google</span></button>`;
-    app.innerHTML = `<div class="gate"><div class="gate-card">${LOGO.replace('width="30" height="30"', 'width="64" height="64"')}
+    app.innerHTML = `<div class="gate"><div class="gate-card"><div class="gate-logo">${LOGO}</div>
       <h1>Private workspace</h1>${body}${err ? `<div class="notice err">${esc(err)}</div>` : ""}
       <p class="small muted" style="margin-top:22px"><a href="?demo">Preview with demo data</a> · <a href="../">Public site</a></p></div></div>`;
     $("#out")?.addEventListener("click", S.signOut);
@@ -50,11 +50,11 @@
     ["finances", "💰", "Finances", pageFinances],
     ["tenders", "🔎", "Tenders & calls", pageTenders],
     ["talents", "🧑‍🏫", "Talent pool", pageTalents],
-    ["banana", "🍌", "Love Banana", pageBanana],
+    ["coconut", "🥥", "Love Coconut", pageBanana],
   ];
   function shell(user) {
     app.innerHTML = `${S.demo ? `<div class="demo-banner">Demo mode — fictional data, nothing is saved</div>` : ""}
-      <div class="shell"><aside class="side"><a class="brand" href="../">${LOGO}Alab Partners</a>
+      <div class="shell"><aside class="side"><a class="brand" href="../">${LOGO}</a>
         ${PAGES.map(([k, i, t]) => `<a class="nav" href="#${k}" data-k="${k}"><span class="i">${i}</span>${t}</a>`).join("")}
         <div class="who">${user.picture ? `<img src="${esc(user.picture)}" alt="" referrerpolicy="no-referrer">` : ""}<div><div>${esc(user.name || user.email)}</div>
         ${S.url ? `<a href="${S.url}" target="_blank" rel="noopener" style="color:#9fb0c8;font-size:.78rem">Open data sheet ↗</a><br>` : ""}<button id="signout">${S.demo ? "Exit demo" : "Sign out"}</button></div></div>
@@ -108,7 +108,8 @@
   const P_COLOR = { Lead: "gray", Proposal: "orange", Ongoing: "teal", Delivered: "green", "On hold": "gray", Lost: "red" };
   const CURRENCIES = ["USD", "PHP", "EUR", "GBP", "AUD", "SGD", "KHR", "LAK", "VND", "THB", "IDR"];
   const P_FIELDS = [["name", "Project name", "text", 1], ["client", "Client"], ["country", "Country"], ["donor", "Donor / funder"], ["status", "Status", P_STATUS],
-    ["start", "Start", "date"], ["end", "End", "date"], ["budget", "Budget", "number"], ["currency", "Currency", CURRENCIES], ["progress", "Progress (%)", "number"], ["notes", "Notes", "textarea", 1]];
+    ["start", "Start", "date"], ["end", "End", "date"], ["budget", "Budget", "number"], ["currency", "Currency", CURRENCIES], ["progress", "Progress (%)", "number"],
+    ["dailyRate", "Daily rate (USD)", "number"], ["days", "Working days (total)", "number"], ["daysYear", "Working days this year", "number"], ["perDiem", "Per diem this year (USD)", "number"], ["notes", "Notes", "textarea", 1]];
   let pView = "cards";
   function pageProjects(el) {
     const L = S.list("Projects");
@@ -145,60 +146,207 @@
   }
 
   /* ======================= Finances ======================= */
-  const F_CATS = { Income: ["Fees", "Grant", "Reimbursement", "Other income"], Expense: ["Travel", "Subcontractors", "Staff", "Software & tools", "Office", "Admin & accounting", "Taxes", "Marketing", "Other expense"] };
+  const F_CATS = { Income: ["Fees", "Per diem", "Grant", "Reimbursement", "Other income"], Expense: ["Travel", "Accommodation", "Research assistance", "Software & tools", "Admin & accounting", "Taxes", "Office", "Marketing", "Other expense"] };
   const F_STATUS = ["Paid", "To invoice", "Invoiced — unpaid", "To pay"];
+  const CAT_COLORS = ["#9b1c1c", "#c2410c", "#d9a441", "#2f6f68", "#5b6c8f", "#8a5a83", "#77726a", "#3f7d4e", "#b65f5f"];
   let rates = null;
   async function getRates() {
     if (rates) return rates;
     try { const r = await (await fetch("https://open.er-api.com/v6/latest/USD")).json(); if (r.rates) rates = r.rates; } catch (e) {}
-    return (rates = rates || { USD: 1, PHP: 58, EUR: 0.92, GBP: 0.78, AUD: 1.5, SGD: 1.34, KHR: 4050, LAK: 21500, VND: 25400, THB: 35, IDR: 16000 });
+    return (rates = rates || { USD: 1, PHP: 58, EUR: 0.86, GBP: 0.78, AUD: 1.5, SGD: 1.34, KHR: 4050, LAK: 21500, VND: 25400, THB: 35, IDR: 16000 });
   }
-  const usd = (f) => (+f.amount || 0) / ((rates && rates[f.currency]) || 1);
+  /* amount in USD: the USD value recorded at the time (Excel), else today's rate */
+  const usd = (f) => (f.usd !== undefined && f.usd !== "" ? +f.usd : (+f.amount || 0) / ((rates && rates[f.currency]) || 1));
+  const contractValue = (p) => (+p.dailyRate || 0) * (+p.daysYear || 0) + (+p.perDiem || 0);
+
+  /* --- Excel import (Love's "Revenue and Expenses Tracking" workbook) --- */
+  function loadXLSX() {
+    return new Promise((res, rej) => {
+      if (window.XLSX) return res(window.XLSX);
+      const s = document.createElement("script");
+      s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+      s.onload = () => res(window.XLSX); s.onerror = () => rej(new Error("Could not load the Excel reader"));
+      document.head.appendChild(s);
+    });
+  }
+  const xlDate = (v) => {
+    if (typeof v === "number") { const d = new Date(Math.round((v - 25569) * 864e5)); return d.toISOString().slice(0, 10); }
+    const d = parseD(v) || (v ? new Date(v) : null); return d && !isNaN(d) ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` : "";
+  };
+  const curOf = (rate) => { rate = +rate; return !rate || rate === 1 ? "USD" : rate > 20 ? "PHP" : rate < 1 ? "EUR" : "USD"; };
+  const catOf = (t) => /air|flight|etihad|oman|cebu pac|pal\b|grab|taxi|transport/i.test(t) ? "Travel" : /hotel|booking|airbnb|accommodation/i.test(t) ? "Accommodation"
+    : /research assist/i.test(t) ? "Research assistance" : /tax|bir\b/i.test(t) ? "Taxes" : /account|permit|registration|notar|legal/i.test(t) ? "Admin & accounting"
+    : /godaddy|claude|ai tool|software|subscription|google|zoom|canva/i.test(t) ? "Software & tools" : "Other expense";
+  const hashId = (s) => "x" + [...s].reduce((h, c) => (h * 33 + c.charCodeAt(0)) >>> 0, 5381).toString(36);
+  function headerIndex(rows, must) {
+    for (let i = 0; i < Math.min(rows.length, 15); i++) {
+      const r = Array.from(rows[i] || [], (x) => String(x ?? "").trim().toLowerCase());
+      if (must.every((m) => r.some((c) => c.startsWith(m)))) return { i, col: (name) => r.findIndex((c) => c.startsWith(name)), cols: r };
+    }
+    return null;
+  }
+  function parseWorkbook(XLSX, wb) {
+    const out = { projects: [], receipts: [], expenses: [] };
+    const sheet = (re) => { const n = wb.SheetNames.find((x) => re.test(x)); return n ? XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true }) : null; };
+    const year = new Date().getFullYear();
+    const rev = sheet(/revenue/i);
+    if (rev) {
+      const h = headerIndex(rev, ["project", "daily rate"]);
+      if (h) {
+        const wdYear = h.cols.findIndex((c) => /^wd\s*\d{4}/.test(c)), perDiem = h.col("per diem");
+        rev.slice(h.i + 1).forEach((r) => {
+          const name = String(r[h.col("project")] ?? "").trim(); if (!name || /^total/i.test(name)) return;
+          const rate = +r[h.col("daily rate")] || 0, days = +r[h.col("wd")] || 0;
+          out.projects.push({ name, client: name.split(/[\s-]/)[0], dailyRate: String(rate), days: String(days), daysYear: String(wdYear >= 0 ? +r[wdYear] || 0 : days),
+            perDiem: perDiem >= 0 ? String(+r[perDiem] || 0) : "0", budget: String(rate * days), currency: "USD", status: "Ongoing", progress: "" });
+        });
+      }
+    }
+    const rec = sheet(/receipt/i);
+    if (rec) {
+      const h = headerIndex(rec, ["date", "project", "amount"]);
+      if (h) rec.slice(h.i + 1).forEach((r) => {
+        const date = xlDate(r[h.col("date")]); if (!date) return;
+        const rate = r[h.col("conversion")], label = String(r[h.col("item")] ?? "").trim(), amount = +r[h.col("amount")] || 0;
+        const usdCol = h.cols.findIndex((c) => c.includes("usd"));
+        out.receipts.push({ id: hashId("r" + date + label + amount + r[h.col("project")]), date, type: "Income", category: "Fees", project: String(r[h.col("project")] ?? "").trim(), label, amount: String(amount),
+          currency: curOf(rate), status: "Paid", usd: String(usdCol >= 0 ? (+r[usdCol] || 0).toFixed(2) : amount) });
+      });
+    }
+    const exp = sheet(/expense/i);
+    if (exp) {
+      const h = headerIndex(exp, ["date", "item"]);
+      if (h) exp.slice(h.i + 1).forEach((r) => {
+        const date = xlDate(r[h.col("date")]); if (!date) return;
+        const item = String(r[h.col("item")] ?? "").trim(), desc = String(r[h.col("description")] ?? "").trim();
+        const amtCol = h.cols.findIndex((c) => c.startsWith("unit price") || c.startsWith("amount")), rate = r[h.col("conversion")];
+        const usdCol = h.cols.findIndex((c) => c.includes("usd")), amount = +r[amtCol] || 0;
+        out.expenses.push({ id: hashId("e" + date + item + desc + amount), date, type: "Expense", category: catOf(item + " " + desc), project: "", label: desc ? `${item} — ${desc}` : item,
+          amount: String(amount), currency: curOf(rate), status: "Paid", usd: String(usdCol >= 0 ? (+r[usdCol] || 0).toFixed(2) : amount) });
+      });
+    }
+    return out;
+  }
+  function importExcel(after) {
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".xlsx,.xls";
+    inp.onchange = async () => {
+      const file = inp.files[0]; if (!file) return;
+      try {
+        const XLSX = await loadXLSX();
+        const data = parseWorkbook(XLSX, XLSX.read(await file.arrayBuffer(), { type: "array" }));
+        previewImport(data, after);
+      } catch (e) { alert("Import failed: " + e.message); }
+    };
+    inp.click();
+  }
+  function previewImport(data, after) {
+    const F = S.list("Finances"), P = S.list("Projects");
+    const newRec = data.receipts.filter((x) => !F.some((f) => f.id === x.id)), newExp = data.expenses.filter((x) => !F.some((f) => f.id === x.id));
+    const newProj = data.projects.filter((x) => !P.some((p) => p.name.toLowerCase() === x.name.toLowerCase()));
+    const updProj = data.projects.filter((x) => P.some((p) => p.name.toLowerCase() === x.name.toLowerCase()));
+    const sum = (L) => money(L.reduce((s, x) => s + +x.usd, 0));
+    modal(`<h2>Import from Excel</h2><p class="muted small">Rows already imported are skipped, so you can re-import the same workbook every month.</p>
+      <table><tbody>
+      <tr><td>Contracts (Revenues sheet)</td><td class="num"><b>${newProj.length}</b> new · ${updProj.length} updated</td></tr>
+      <tr><td>Receipts</td><td class="num"><b>${newRec.length}</b> new · ${sum(newRec)}</td></tr>
+      <tr><td>Expenses</td><td class="num"><b>${newExp.length}</b> new · ${sum(newExp)}</td></tr></tbody></table>
+      <div class="form"><div class="actions"><span class="small muted">${S.demo ? "Demo mode: imported into this page only, nothing is saved." : "Saved to your private Google Sheet."}</span><button class="btn accent" id="doImp">Import</button></div></div>`, (root, close) => {
+      $("#doImp", root).addEventListener("click", async (e) => {
+        e.target.disabled = true; e.target.textContent = "Importing…";
+        try {
+          for (const p of updProj) { const cur = P.find((x) => x.name.toLowerCase() === p.name.toLowerCase()); await S.update("Projects", { ...cur, dailyRate: p.dailyRate, days: p.days, daysYear: p.daysYear, perDiem: p.perDiem, budget: cur.budget || p.budget }); }
+          await S.addMany("Projects", newProj);
+          await S.addMany("Finances", newRec.concat(newExp));
+          close(); toast("Imported ✓"); after();
+        } catch (er) { alert(er.message); e.target.disabled = false; }
+      });
+    });
+  }
+
+  /* --- small SVG charts --- */
+  function barsChart(months, max, year) {
+    const W = 720, H = 240, bw = 18, gx = W / 12;
+    return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly receipts and expenses ${year}">
+      ${[0.25, 0.5, 0.75, 1].map((t) => `<line x1="0" x2="${W}" y1="${200 - t * 180}" y2="${200 - t * 180}" stroke="#eee9df"/><text x="0" y="${196 - t * 180}" font-size="10" fill="#9a958c">${money(max * t)}</text>`).join("")}
+      ${months.map((m, k) => `<g><title>${new Date(2000, k).toLocaleString("en", { month: "long" })}: received ${money(m.i)}, spent ${money(m.e)}</title>
+        <rect x="${k * gx + gx / 2 - bw - 1}" y="${200 - (m.i / max) * 180}" width="${bw}" height="${(m.i / max) * 180}" rx="3" fill="#2f6f68"/>
+        <rect x="${k * gx + gx / 2 + 1}" y="${200 - (m.e / max) * 180}" width="${bw}" height="${(m.e / max) * 180}" rx="3" fill="#9b1c1c"/>
+        <text x="${k * gx + gx / 2}" y="${H - 22}" font-size="11" text-anchor="middle" fill="#77726a">${new Date(2000, k).toLocaleString("en", { month: "short" })}</text></g>`).join("")}
+      <line x1="0" x2="${W}" y1="200" y2="200" stroke="#c9c1b3"/></svg>`;
+  }
+  function cumulChart(months, contracted) {
+    const W = 720, H = 240;
+    let ci = 0, ce = 0; const pts = months.map((m) => ({ i: (ci += m.i), e: (ce += m.e) }));
+    const max = Math.max(1, contracted, ...pts.map((p) => p.i));
+    const x = (k) => 30 + k * ((W - 60) / 11), y = (v) => 200 - (v / max) * 180;
+    const line = (key) => pts.map((p, k) => `${k ? "L" : "M"}${x(k)} ${y(p[key])}`).join(" ");
+    return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative cash in and out">
+      ${contracted ? `<line x1="30" x2="${W - 30}" y1="${y(contracted)}" y2="${y(contracted)}" stroke="#d9a441" stroke-dasharray="6 5" stroke-width="2"/><text x="${W - 30}" y="${y(contracted) - 6}" font-size="11" text-anchor="end" fill="#a07a2c">Contracted ${money(contracted)}</text>` : ""}
+      <path d="${line("i")}" fill="none" stroke="#2f6f68" stroke-width="3"/><path d="${line("e")}" fill="none" stroke="#9b1c1c" stroke-width="3"/>
+      ${pts.map((p, k) => `<circle cx="${x(k)}" cy="${y(p.i)}" r="3" fill="#2f6f68"><title>Received to date: ${money(p.i)}</title></circle><text x="${x(k)}" y="${H - 22}" font-size="11" text-anchor="middle" fill="#77726a">${new Date(2000, k).toLocaleString("en", { month: "short" })}</text>`).join("")}
+      <line x1="30" x2="${W - 30}" y1="200" y2="200" stroke="#c9c1b3"/></svg>`;
+  }
+  const hbars = (rows, color) => {
+    const max = Math.max(1, ...rows.map((r) => r[1]));
+    return rows.length ? `<div class="hbars">${rows.map(([k, v], i) => `<div class="hb"><span>${esc(k)}</span><div class="hb-track"><i style="width:${(v / max) * 100}%;background:${color || CAT_COLORS[i % CAT_COLORS.length]}"></i></div><b>${money(v)}</b></div>`).join("")}</div>` : `<p class="muted small">No data yet.</p>`;
+  };
+
   async function pageFinances(el) {
     await getRates();
-    const L = S.list("Finances");
+    const L = S.list("Finances"), P = S.list("Projects");
     const years = [...new Set(L.map((f) => (f.date || "").slice(0, 4)).filter(Boolean).concat(String(new Date().getFullYear())))].sort().reverse();
     let year = pageFinances.year || years[0];
     const fields = () => [["date", "Date", "date"], ["type", "Type", ["Income", "Expense"]], ["category", "Category", [...F_CATS.Income, ...F_CATS.Expense]], ["status", "Status", F_STATUS],
-      ["label", "Description", "text", 1], ["amount", "Amount", "number"], ["currency", "Currency", CURRENCIES], ["project", "Project", ["", ...S.list("Projects").map((p) => p.name)], 1]];
-    const add = (type) => editForm({ title: type === "Income" ? "New income" : "New expense", tab: "Finances", obj: { date: today(), type, currency: "USD", status: "Paid", category: F_CATS[type][0] }, fields: fields(), after: () => pageFinances(el) });
-    el.innerHTML = `<div class="top"><div><h1>Finances</h1><p class="muted">Income, expenses and invoices. Totals converted to USD at today's rate.</p></div>
+      ["label", "Description", "text", 1], ["amount", "Amount (original currency)", "number"], ["currency", "Currency", CURRENCIES], ["usd", "Amount in USD (leave empty = today's rate)", "number"], ["project", "Project", ["", ...P.map((p) => p.name)], 1]];
+    const add = (type) => editForm({ title: type === "Income" ? "New receipt" : "New expense", tab: "Finances", obj: { date: today(), type, currency: "USD", status: "Paid", category: F_CATS[type][0] }, fields: fields(), after: () => pageFinances(el) });
+    el.innerHTML = `<div class="top"><div><h1>Finances</h1><p class="muted">Contracts, receipts, expenses and receivables, in USD.</p></div>
       <div class="controls" style="margin:0"><select id="fy">${years.map((y) => `<option${y === year ? " selected" : ""}>${y}</option>`).join("")}</select>
-      <button class="btn ghost" id="addE">+ Expense</button><button class="btn accent" id="addI">+ Income</button></div></div><div id="fbody"></div>`;
+      <button class="btn ghost" id="imp">⬆ Import Excel</button><button class="btn ghost" id="addE">+ Expense</button><button class="btn accent" id="addI">+ Receipt</button></div></div><div id="fbody"></div>`;
     $("#fy").addEventListener("change", (e) => { pageFinances.year = e.target.value; pageFinances(el); });
     $("#addI").addEventListener("click", () => add("Income")); $("#addE").addEventListener("click", () => add("Expense"));
+    $("#imp").addEventListener("click", () => importExcel(() => pageFinances(el)));
+
     const Y = L.filter((f) => (f.date || "").startsWith(year));
     const paid = Y.filter((f) => f.status === "Paid");
-    const inc = paid.filter((f) => f.type === "Income").reduce((s, f) => s + usd(f), 0);
-    const exp = paid.filter((f) => f.type === "Expense").reduce((s, f) => s + usd(f), 0);
-    const pending = L.filter((f) => f.type === "Income" && f.status !== "Paid").reduce((s, f) => s + usd(f), 0);
+    const received = paid.filter((f) => f.type === "Income").reduce((s, f) => s + usd(f), 0);
+    const spent = paid.filter((f) => f.type === "Expense").reduce((s, f) => s + usd(f), 0);
+    const isThisYear = year === String(new Date().getFullYear());
+    const contracts = isThisYear ? P.filter((p) => contractValue(p) > 0) : [];
+    const contracted = contracts.reduce((s, p) => s + contractValue(p), 0);
+    const pendingInv = L.filter((f) => f.type === "Income" && f.status !== "Paid").reduce((s, f) => s + usd(f), 0);
+    const receivable = contracted ? Math.max(0, contracted - received) : pendingInv;
+    const days = contracts.reduce((s, p) => s + (+p.daysYear || 0), 0);
     const months = Array.from({ length: 12 }, (_, m) => {
       const M = paid.filter((f) => +f.date.slice(5, 7) === m + 1);
       return { i: M.filter((f) => f.type === "Income").reduce((s, f) => s + usd(f), 0), e: M.filter((f) => f.type === "Expense").reduce((s, f) => s + usd(f), 0) };
     });
     const max = Math.max(1, ...months.map((m) => Math.max(m.i, m.e)));
-    const W = 720, H = 240, bw = 18, gx = W / 12;
-    const chart = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly income and expenses ${year}">
-      ${[0.25, 0.5, 0.75, 1].map((t) => `<line x1="0" x2="${W}" y1="${200 - t * 180}" y2="${200 - t * 180}" stroke="#eee9df"/><text x="0" y="${196 - t * 180}" font-size="10" fill="#9aa5b8">${money(max * t)}</text>`).join("")}
-      ${months.map((m, k) => `<g><title>${new Date(2000, k).toLocaleString("en", { month: "long" })}: income ${money(m.i)}, expenses ${money(m.e)}</title>
-        <rect x="${k * gx + gx / 2 - bw - 1}" y="${200 - (m.i / max) * 180}" width="${bw}" height="${(m.i / max) * 180}" rx="3" fill="#1f8a83"/>
-        <rect x="${k * gx + gx / 2 + 1}" y="${200 - (m.e / max) * 180}" width="${bw}" height="${(m.e / max) * 180}" rx="3" fill="#e8664a"/>
-        <text x="${k * gx + gx / 2}" y="${H - 22}" font-size="11" text-anchor="middle" fill="#6b7890">${new Date(2000, k).toLocaleString("en", { month: "short" })}</text></g>`).join("")}
-      <line x1="0" x2="${W}" y1="200" y2="200" stroke="#c9c1b3"/></svg>`;
-    const byProject = {};
-    Y.forEach((f) => { const k = f.project || "General / overhead"; byProject[k] = byProject[k] || { i: 0, e: 0 }; byProject[k][f.type === "Income" ? "i" : "e"] += usd(f); });
-    $("#fbody").innerHTML = `<div class="kpis"><div class="kpi"><span>Income ${year}</span><b class="pos">${money(inc)}</b></div><div class="kpi"><span>Expenses ${year}</span><b class="neg">${money(exp)}</b></div>
-      <div class="kpi"><span>Net result</span><b>${money(inc - exp)}</b></div><div class="kpi"><span>To invoice / unpaid</span><b style="color:var(--orange)">${money(pending)}</b></div></div>
-      <div class="two"><div class="card"><div class="controls" style="justify-content:space-between"><h3 style="margin:0">Month by month</h3><div class="legend"><span><i style="background:#1f8a83"></i>Income</span><span><i style="background:#e8664a"></i>Expenses</span></div></div>${chart}</div>
-      <div class="card"><h3>By project</h3><table><tbody>${Object.entries(byProject).sort((a, b) => b[1].i - a[1].i).map(([k, v]) => `<tr><td style="white-space:normal">${esc(k)}</td><td class="num pos">${money(v.i)}</td><td class="num neg">${v.e ? "−" + money(v.e) : ""}</td></tr>`).join("") || `<tr><td class="muted">No entries</td></tr>`}</tbody></table></div></div>
-      <div class="controls"><input type="search" id="fq" placeholder="Search entries…"><select id="ft"><option value="">Income & expenses</option><option>Income</option><option>Expense</option></select><select id="fs"><option value="">All statuses</option>${F_STATUS.map((s) => `<option>${s}</option>`).join("")}</select>
-      <button class="btn ghost sm" id="csv">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Project</th><th>Status</th><th class="num">Amount</th><th class="num">≈ USD</th></tr></thead><tbody id="ftb"></tbody></table></div>`;
+    const byCat = {}; paid.filter((f) => f.type === "Expense").forEach((f) => { byCat[f.category || "Other expense"] = (byCat[f.category || "Other expense"] || 0) + usd(f); });
+    const recByProj = (name) => Y.filter((f) => f.type === "Income" && f.status === "Paid" && f.project && (f.project.toLowerCase() === name.toLowerCase() || name.toLowerCase().includes(f.project.toLowerCase()) || f.project.toLowerCase().includes(name.toLowerCase().split(/[\s-]/)[0]))).reduce((s, f) => s + usd(f), 0);
+    $("#fbody").innerHTML = `
+      <div class="kpis kpis-5">
+        ${contracted ? `<div class="kpi"><span>Contracted ${year}</span><b>${money(contracted)}</b><small>${contracts.length} contracts · ${days} working days</small></div>` : ""}
+        <div class="kpi"><span>Received ${year}</span><b class="pos">${money(received)}</b>${contracted ? `<small>${Math.round(received / contracted * 100)}% of contracted</small>` : ""}</div>
+        <div class="kpi"><span>Receivables</span><b style="color:var(--orange)">${money(receivable)}</b><small>${contracted ? "contracted − received" : "invoices not paid"}</small></div>
+        <div class="kpi"><span>Expenses ${year}</span><b class="neg">${money(spent)}</b>${received ? `<small>${Math.round(spent / received * 100)}% of receipts</small>` : ""}</div>
+        <div class="kpi"><span>Net cash</span><b>${money(received - spent)}</b><small>received − spent</small></div>
+      </div>
+      ${contracted ? `<div class="card" style="margin-bottom:16px"><div class="controls" style="justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">Collection progress</h3><span class="small muted">${money(received)} of ${money(contracted)}</span></div>
+        <div class="bar" style="height:14px"><i style="width:${Math.min(100, received / contracted * 100)}%;background:linear-gradient(90deg,#2f6f68,#d9a441)"></i></div></div>` : ""}
+      <div class="two"><div class="card"><div class="controls" style="justify-content:space-between"><h3 style="margin:0">Month by month</h3><div class="legend"><span><i style="background:#2f6f68"></i>Received</span><span><i style="background:#9b1c1c"></i>Spent</span></div></div>${barsChart(months, max, year)}</div>
+        <div class="card"><h3>Expenses by category</h3>${hbars(Object.entries(byCat).sort((a, b) => b[1] - a[1]))}</div></div>
+      <div class="two"><div class="card"><div class="controls" style="justify-content:space-between"><h3 style="margin:0">Cumulative cash</h3><div class="legend"><span><i style="background:#2f6f68"></i>Received</span><span><i style="background:#9b1c1c"></i>Spent</span>${contracted ? `<span><i style="background:#d9a441"></i>Contracted</span>` : ""}</div></div>${cumulChart(months, contracted)}</div>
+        <div class="card"><h3>Contracts — contracted vs received</h3>${contracts.length ? `<table><thead><tr><th>Project</th><th class="num">Rate</th><th class="num">Days</th><th class="num">Contracted</th><th class="num">Received</th></tr></thead><tbody>${contracts.map((p) => { const r = recByProj(p.name), c = contractValue(p);
+          return `<tr><td style="white-space:normal">${esc(p.name)}<div class="bar" style="margin-top:4px"><i style="width:${Math.min(100, r / c * 100)}%"></i></div></td><td class="num">${money(p.dailyRate)}</td><td class="num">${esc(p.daysYear)}</td><td class="num">${money(c)}</td><td class="num pos">${money(r)}</td></tr>`; }).join("")}</tbody></table>`
+          : `<p class="muted small">Add a daily rate and working days to your projects (or import your Excel) to follow contracts here.</p>`}</div></div>
+      <div class="controls"><input type="search" id="fq" placeholder="Search entries…"><select id="ft"><option value="">Receipts & expenses</option><option value="Income">Receipts</option><option value="Expense">Expenses</option></select><select id="fs"><option value="">All statuses</option>${F_STATUS.map((s) => `<option>${s}</option>`).join("")}</select>
+      <button class="btn ghost sm" id="csv">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Project</th><th>Status</th><th class="num">Amount</th><th class="num">USD</th></tr></thead><tbody id="ftb"></tbody></table></div>`;
     const drawT = () => {
       const q = $("#fq").value.toLowerCase(), t = $("#ft").value, s = $("#fs").value;
       const F = Y.filter((f) => (!t || f.type === t) && (!s || f.status === s) && (!q || Object.values(f).join(" ").toLowerCase().includes(q))).sort((a, b) => b.date.localeCompare(a.date));
       $("#ftb").innerHTML = F.map((f) => `<tr class="click" data-id="${esc(f.id)}"><td>${fmtDate(f.date)}</td><td>${esc(f.label)}</td><td>${esc(f.category)}</td><td>${esc(f.project)}</td>
-        <td><span class="tag ${f.status === "Paid" ? "green" : "orange"}">${esc(f.status)}</span></td><td class="num ${f.type === "Income" ? "pos" : "neg"}">${f.type === "Expense" ? "−" : ""}${money(f.amount, f.currency)}</td><td class="num muted">${money(usd(f))}</td></tr>`).join("")
-        || `<tr><td colspan="7" class="empty">No entries for ${year}.</td></tr>`;
+        <td><span class="tag ${f.status === "Paid" ? "green" : "orange"}">${esc(f.status)}</span></td><td class="num ${f.type === "Income" ? "pos" : "neg"}">${f.type === "Expense" ? "−" : ""}${money(f.amount, f.currency)}</td><td class="num">${money(usd(f))}</td></tr>`).join("")
+        || `<tr><td colspan="7" class="empty">No entries for ${year}. Use “Import Excel” to bring in your tracking workbook.</td></tr>`;
       $$("#ftb tr.click").forEach((r) => r.addEventListener("click", () => editForm({ title: "Edit entry", tab: "Finances", obj: L.find((f) => f.id === r.dataset.id), fields: fields(), after: () => pageFinances(el) })));
       return F;
     };
@@ -309,14 +457,15 @@
         <li>Choose 3–5 references that match the sector <i>and</i> the country.</li><li>Use the donor's CV format; one page per expert summary.</li><li>Plan an internal review 3 days before the deadline.</li></ul></div></div>`;
     const draw = () => {
       const t = T.find((x) => x.id === $("#hs").value), kind = $("#hk").value;
-      const refs = projects.slice(0, 5).map((p) => `• ${p.name} — ${p.client}${p.donor ? " / " + p.donor : ""}, ${p.country} (${(p.start || "").slice(0, 4)}–${(p.end || "").slice(0, 4)})`).join("\n") || "• [Add relevant past assignments]";
+      const FEATURED = "• Basic Education Assessment Reform Roadmap 2025–2035 — Department of Education (DepEd), Philippines (2025–2026): three-phase reform roadmap based on EdCom II findings, consultations and comparative research; presented at the DepEd National Planning Conference, Feb 2026";
+      const refs = [FEATURED].concat(projects.filter((p) => !/assessment reform roadmap/i.test(p.name)).slice(0, 4).map((p) => `• ${p.name} — ${p.client}${p.donor ? " / " + p.donor : ""}, ${p.country} (${(p.start || "").slice(0, 4)}–${(p.end || "").slice(0, 4)})`)).join("\n");
       const head = `${kind === "tech" ? "TECHNICAL PROPOSAL" : "GRANT PROPOSAL"} — ${t.title}\nClient / funder: ${t.funder || "…"} · Country: ${t.country || "…"} · Deadline: ${fmtDate(t.deadline)}\nNotice: ${t.url || "…"}\n`;
-      const about = `Alab Partners is an education and human capital development consultancy based in the Philippines, working across Asia. Led by ${C.founder} (Ed.M. International Education Policy, Harvard; former Executive Director of Philippine Business for Education; senior consultant for development research on SDG 4, gender equality and social inclusion), the firm links education and the economy through policy research, program design and evaluation, and multi-stakeholder partnerships.`;
+      const about = `Alab Partners is an education and human capital development consultancy based in the Philippines, working across Asia. Led by ${C.founder} (Ed.M. International Education Policy, Harvard; former Executive Director of Philippine Business for Education; senior consultant for development research on SDG 4, gender equality and social inclusion), the firm links education and the economy through policy research, program design and evaluation, and multi-stakeholder partnerships. Recent work includes the Basic Education Assessment Reform Roadmap 2025–2035 for the Philippine Department of Education.\nContact: ${C.founder}, Founder — ${C.email} — ${C.phone || ""}`;
       $("#ht").value = kind === "tech" ? [head,
         "1. COMPANY PROFILE", about, "",
         "2. RELEVANT EXPERIENCE", refs, "",
         "3. UNDERSTANDING OF THE ASSIGNMENT", "Context: … (education sector, policy framework, recent reforms)\nObjectives of the assignment as we understand them: …\nKey challenges and risks: …", "",
-        "4. APPROACH AND METHODOLOGY", "Overall approach: evidence-based, participatory, aligned with national priorities.\nPhase 1 — Inception: desk review, stakeholder mapping, inception report.\nPhase 2 — Data collection: KIIs, FGDs, surveys, classroom observation…\nPhase 3 — Analysis and validation workshop.\nPhase 4 — Final report and dissemination.", "",
+        "4. APPROACH AND METHODOLOGY", "Overall approach: evidence-based, participatory, aligned with national priorities, structured around an explicit theory of change and a phased roadmap (as in our DepEd assessment reform roadmap: diagnosis → quick wins → institutionalization → culture change).\nPhase 1 — Inception: desk review, stakeholder mapping, inception report.\nPhase 2 — Data collection: KIIs, FGDs, surveys, classroom observation…\nPhase 3 — Analysis and validation workshop.\nPhase 4 — Final report and dissemination.", "",
         "5. WORK PLAN", "Month 1: …\nMonth 2–3: …\nMonth 4: …", "",
         "6. TEAM COMPOSITION", `Team leader: ${C.founder} — education policy expert\nKey expert 2: …\nKey expert 3: …`, "",
         "7. DELIVERABLES", "Inception report · Data collection tools · Draft report · Validation workshop · Final report & policy brief", "",
@@ -429,11 +578,11 @@
 
   /* ======================= Love Banana ======================= */
   function pageBanana(el) {
-    el.innerHTML = `<div class="banana-hero"><div><p style="font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px">Side project</p><h2>Love Banana 🍌</h2>
-      <p>Sponsor a banana tree in the Philippines for a few dollars, give it a name, follow it grow like a Tamagotchi — seasons, weather, harvest — watch the plantation live, and receive dried bananas when it's ready.</p>
-      <a class="btn" href="../banana/" target="_blank" rel="noopener" style="background:#173b3a">Open Love Banana ↗</a></div>
+    el.innerHTML = `<div class="banana-hero"><div><p style="font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px">Side project</p><h2>Love Coconut 🥥</h2>
+      <p>Sponsor a dwarf coconut tree on the family farm in Barangay Nato, Esperanza, Agusan del Sur (1.25 ha, 231 trees): give it a name, follow it grow like a Tamagotchi — seasons, weather, first flowers, first harvest — and watch the farm live.</p>
+      <a class="btn" href="../coconut/" target="_blank" rel="noopener" style="background:#173b3a">Open Love Coconut ↗</a></div>
       <div style="font-size:9rem;text-align:center;line-height:1">🌴</div></div>
-      <div class="card" style="margin-top:16px"><h3>Status</h3><p class="small muted" style="margin:0">Prototype: adoptions and payments are simulated in the visitor's browser; the live camera is a demo scene that follows the real time and weather in Davao. Next steps: choose the partner farm, the payment provider and the shipping of dried bananas.</p></div>`;
+      <div class="card" style="margin-top:16px"><h3>Status</h3><p class="small muted" style="margin:0">Prototype: adoptions and payments are simulated in the visitor's browser; the live camera is a demo scene that follows the real time and weather in Esperanza. To do: planting date of the 231 seedlings, what sponsors receive at harvest, payment provider.</p></div>`;
   }
 
   boot();
