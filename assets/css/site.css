@@ -50,6 +50,13 @@ p { margin: 0 0 1em; }
 .soc.wa:hover { color: #fff; background: #25d366; border-color: #25d366; }
 .soc.gsi { background: #fff; }
 .soc.gsi:hover { border-color: #4285f4; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 14px; margin: 6px 0 0; }
+.cl { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 600; font-size: .92rem; transition: transform .15s, box-shadow .15s; }
+.cl:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.cl svg { width: 34px; height: 34px; padding: 7px; border-radius: 50%; box-sizing: border-box; }
+.cl.li svg { background: #0a66c2; color: #fff; }
+.cl.wa svg { background: #25d366; color: #fff; }
+.cl.gm svg { background: #fff; border: 1px solid var(--line); padding: 6px; }
 .social-big { display: flex; flex-wrap: wrap; gap: 10px; }
 .soc-btn { display: inline-flex; align-items: center; gap: 8px; }
 .soc-btn svg { width: 16px; height: 16px; }
