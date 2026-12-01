@@ -57,6 +57,18 @@ section { padding: 80px 0; }
 
 .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: -20px 0 36px; }
 .facts span { background: #fff; border: 3px solid var(--sand-2); border-radius: 999px; padding: 6px 14px; font-weight: 500; }
+.map-card { background: var(--card); border: 3px solid var(--sand-2); border-radius: 28px; padding: 10px; margin: 0 auto 36px; max-width: 900px; }
+#farmMap { height: 440px; border-radius: 20px; background: #0b2a3a; z-index: 0; }
+.map-note { margin: 10px 6px 4px; font-size: .9rem; color: #6d8b89; }
+.farm-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--coral); border: 3px solid #fff; box-shadow: 0 0 0 0 rgba(255,107,74,.7); animation: farmPulse 2s infinite; }
+@keyframes farmPulse { 0% { box-shadow: 0 0 0 0 rgba(255,107,74,.7); } 70% { box-shadow: 0 0 0 18px rgba(255,107,74,0); } 100% { box-shadow: 0 0 0 0 rgba(255,107,74,0); } }
+.leaflet-tooltip.farm-label { font-family: Fredoka, sans-serif; font-weight: 600; font-size: .95rem; border-radius: 999px; padding: 4px 12px; }
+@media (max-width: 520px) { #farmMap { height: 360px; } }
+.roots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 0 0 36px; text-align: left; }
+.root-card { background: #eef8ea; border: 3px solid #cfe9c6; border-radius: 26px; padding: 24px 22px; }
+.root-card h3 { color: var(--leaf-2); margin: 6px 0; } .root-card p { margin: 0; }
+.root-card .em { font-size: 2.4rem; }
+@media (max-width: 860px) { .roots { grid-template-columns: 1fr; } }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .step { background: var(--card); border-radius: 26px; padding: 26px 22px; text-align: center; border: 3px solid var(--sand-2); }
 .step .em { font-size: 3rem; display: block; margin-bottom: 8px; }
@@ -159,10 +171,12 @@ footer .logo { color: #fff; }
 @media (max-width: 520px) { .steps, .stats, .seasons { grid-template-columns: 1fr 1fr; } .forecast { grid-template-columns: repeat(5, 1fr); font-size: .75rem; } section { padding: 56px 0; } .device { padding: 34px 22px 26px; } }
 @media (prefers-reduced-motion: reduce) { .hero .sea svg, .palm .fronds { animation: none; } }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
 <body>
 
-<nav><div class="wrap"><a class="logo" href="#">Love Coconut</a><div class="links"><a href="#how">How it works</a><a href="#tree">My tree</a><a href="#cam">Live cam</a><a class="btn sm white" href="#plans">Adopt 🥥</a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fil">FIL</button></div></div></div></nav>
+<nav><div class="wrap"><a class="logo" href="#">Love Coconut</a><div class="links"><a href="#about">About</a><a href="#tree">My tree</a><a href="#cam">Live cam</a><a class="btn sm white" href="#plans">Adopt 🥥</a><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fil">FIL</button></div></div></div></nav>
 
 <header class="hero">
   <div class="sunball"></div>
@@ -180,11 +194,17 @@ footer .logo { color: #fff; }
   </div>
 </header>
 
-<section id="how">
+<section id="about">
   <div class="wrap center">
-    <h2>How it <span class="script" style="color:var(--coral)">works</span></h2>
+    <h2><span class="script" style="color:var(--coral)">About</span></h2>
     <p class="sub">Your dwarf coconut tree grows on a family farm in Barangay Nato, Esperanza, Agusan del Sur, on Mindanao island — 231 young palms, and one of them is yours.</p>
     <div class="facts"><span>📍 Barangay Nato, Esperanza, Agusan del Sur</span><span>🌴 231 dwarf coconut trees</span><span>📐 1.25 hectares</span></div>
+    <div class="map-card"><div id="farmMap" role="img" aria-label="Satellite map of the Philippines with the coconut farm in Esperanza, Agusan del Sur"></div><p class="map-note">The farm in Barangay Nato, Esperanza, Agusan del Sur, Mindanao. Zoom in to fly closer.</p></div>
+    <div class="roots">
+      <div class="root-card"><span class="em">👩‍🌾</span><h3>Grown by local farmers</h3><p>The trees are tended by farmers from Barangay Nato, who know the land and the rains. Your monthly sponsorship gives them a steady income.</p></div>
+      <div class="root-card"><span class="em">🌍</span><h3>Good for the land</h3><p>Coconut palms hold the soil with their roots, shade the ground and store carbon for decades.</p></div>
+      <div class="root-card"><span class="em">♻️</span><h3>Nothing goes to waste</h3><p>Water, meat, oil, husk and shell: every part of the coconut has a use.</p></div>
+    </div>
     <div class="steps">
       <div class="step"><span class="em">🌱</span><h3>Adopt</h3><p>Pick a plan. One of the farm's dwarf coconut seedlings becomes yours.</p></div>
       <div class="step"><span class="em">🏷️</span><h3>Name it</h3><p>Your tree gets its name on a little wooden tag in the field.</p></div>

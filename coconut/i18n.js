@@ -11,7 +11,14 @@
       "Bigyan ito ng pangalan, panoorin itong lumaki mula punla hanggang sa unang bunga, kumustahin sa live cam — at tumanggap ng isang Coconut Box sa unang anihan.",
     "Adopt my coconut tree": "Ampunin ang aking puno ng niyog",
     // how it works
-    "How it": "Paano ito", "works": "gumagana",
+    "About": "Tungkol sa amin",
+    "Grown by local farmers": "Inaalagaan ng mga lokal na magsasaka",
+    "The trees are tended by farmers from Barangay Nato, who know the land and the rains. Your monthly sponsorship gives them a steady income.": "Inaalagaan ang mga puno ng mga magsasaka ng Barangay Nato, na kilala ang lupa at ang ulan. Ang iyong buwanang suporta ay nagbibigay sa kanila ng tuloy-tuloy na kita.",
+    "Good for the land": "Mabuti para sa lupa",
+    "Coconut palms hold the soil with their roots, shade the ground and store carbon for decades.": "Hinahawakan ng ugat ng niyog ang lupa, nilililiman ang lupa at nag-iimbak ng carbon sa loob ng maraming dekada.",
+    "Nothing goes to waste": "Walang nasasayang",
+    "Water, meat, oil, husk and shell: every part of the coconut has a use.": "Tubig, laman, langis, bunot at bao: may silbi ang bawat bahagi ng niyog.", "Love Coconut farm": "Sakahan ng Love Coconut",
+    "The farm in Barangay Nato, Esperanza, Agusan del Sur, Mindanao. Zoom in to fly closer.": "Ang sakahan sa Barangay Nato, Esperanza, Agusan del Sur, Mindanao. Mag-zoom para lumapit.",
     "Your dwarf coconut tree grows on a family farm in Barangay Nato, Esperanza, Agusan del Sur, on Mindanao island — 231 young palms, and one of them is yours.":
       "Lumalaki ang iyong dwarf na niyog sa isang pampamilyang sakahan sa Barangay Nato, Esperanza, Agusan del Sur, sa isla ng Mindanao — 231 batang niyog, at isa roon ay sa iyo.",
     "📍 Barangay Nato, Esperanza, Agusan del Sur": "📍 Barangay Nato, Esperanza, Agusan del Sur",
