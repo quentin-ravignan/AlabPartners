@@ -190,3 +190,22 @@ footer a { color: var(--muted); }
   .nav-links.open { display: flex; }
   .menu-btn { display: block; }
 }
+
+/* ---- hero with background video (institutional look) ---- */
+.hero.hero-video { position: relative; min-height: min(88vh, 820px); display: flex; align-items: center; padding: 120px 0 110px; color: #fff; background: #14120f; isolation: isolate; }
+.hero-video .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.hero-video .hero-shade { position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(16,14,12,.88) 0%, rgba(16,14,12,.72) 42%, rgba(16,14,12,.30) 100%), linear-gradient(0deg, rgba(16,14,12,.55), rgba(16,14,12,0) 40%); }
+.hero-video .wrap { display: block; }
+.hero-video .hero-copy { max-width: 680px; }
+.hero-video .eyebrow { color: var(--accent-2); letter-spacing: .22em; }
+.hero-video h1 { color: #fff; font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.06; letter-spacing: -.01em; }
+.hero-video h1 em { color: var(--accent-2); font-style: italic; }
+.hero-video .lead { color: rgba(255,255,255,.82); font-size: 1.18rem; max-width: 580px; }
+.hero-video .btn-ghost { color: #fff; border-color: rgba(255,255,255,.7); }
+.hero-video .btn-ghost:hover { background: #fff; color: var(--ink); }
+.hero-video .chip { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); color: rgba(255,255,255,.86); backdrop-filter: blur(4px); }
+.hero-video .hero-credit { position: absolute; right: 20px; bottom: 14px; margin: 0; font-size: .7rem; color: rgba(255,255,255,.5); }
+.hero-video::after { content: ""; position: absolute; left: 50%; bottom: 26px; width: 1px; height: 44px; background: linear-gradient(rgba(255,255,255,0), rgba(255,255,255,.7)); }
+@media (max-width: 900px) { .hero.hero-video { min-height: 0; padding: 90px 0 80px; } .hero-video .hero-shade { background: rgba(16,14,12,.74); } .hero-video::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-video .hero-bg { display: none; } .hero.hero-video { background: #14120f url("../video/hero-poster.jpg") center / cover; } }
