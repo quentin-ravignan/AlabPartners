@@ -50,7 +50,7 @@
     ["finances", "💰", "Finances", pageFinances],
     ["tenders", "🔎", "Tenders & calls", pageTenders],
     ["talents", "🧑‍🏫", "Talent pool", pageTalents],
-    ["coconut", "🥥", "Cocolove", pageBanana],
+    ["cocolove", "🥥", "Cocolove", pageCocolove],
   ];
   function shell(user) {
     app.innerHTML = `${S.demo ? `<div class="demo-banner">Demo mode — fictional data, nothing is saved</div>` : ""}
@@ -601,8 +601,8 @@
   }
 
   /* ======================= Cocolove ======================= */
-  function pageBanana(el) {
-    el.innerHTML = `<div class="banana-hero"><div><p style="font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px">Side project</p><h2>Cocolove 🥥</h2>
+  function pageCocolove(el) {
+    el.innerHTML = `<div class="cocolove-hero"><div><p style="font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px">Side project</p><h2>Cocolove 🥥</h2>
       <p>Sponsor a dwarf coconut tree on the family farm in Barangay Nato, Esperanza, Agusan del Sur (1.25 ha, 231 trees): give it a name, follow it grow like a Tamagotchi — seasons, weather, first flowers, first harvest — and watch the farm live.</p>
       <a class="btn" href="https://quentin-ravignan.github.io/Cocolove/" target="_blank" rel="noopener" style="background:#173b3a">Open Cocolove ↗</a></div>
       <div style="font-size:9rem;text-align:center;line-height:1">🌴</div></div>
