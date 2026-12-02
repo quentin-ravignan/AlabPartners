@@ -134,14 +134,14 @@
   const P_FIELDS = [["name", "Project name", "text", 1], ["client", "Client"], ["country", "Country"], ["donor", "Donor / funder"], ["status", "Status", P_STATUS],
     ["start", "Start", "date"], ["end", "End", "date"], ["budget", "Budget", "number"], ["currency", "Currency", CURRENCIES], ["progress", "Progress (%)", "number"],
     ["dailyRate", "Daily rate (USD)", "number"], ["days", "Working days (total)", "number"], ["daysYear", "Working days this year", "number"], ["perDiem", "Per diem this year (USD)", "number"], ["notes", "Notes", "textarea", 1]];
-  let pView = "cards";
+  let pView = "roadmap";
   function pageProjects(el) {
     const L = S.list("Projects");
     const active = L.filter((p) => p.status === "Ongoing");
     const pipe = L.filter((p) => ["Lead", "Proposal"].includes(p.status));
     const due = active.filter((p) => { const n = daysLeft(p.end); return n != null && n <= 30; });
     el.innerHTML = `<div class="top"><div><h1>Projects</h1><p class="muted">Ongoing assignments, proposals and past work.</p></div>
-      <div class="controls" style="margin:0"><button class="btn ghost sm" data-v="cards">Cards</button><button class="btn ghost sm" data-v="board">Board</button><button class="btn accent" id="addP">+ New project</button></div></div>
+      <div class="controls" style="margin:0"><button class="btn ghost sm" data-v="roadmap">Roadmap</button><button class="btn ghost sm" data-v="board">Board</button><button class="btn accent" id="addP">+ New project</button></div></div>
       <div class="kpis"><div class="kpi"><span>Ongoing</span><b>${active.length}</b></div><div class="kpi"><span>In pipeline</span><b>${pipe.length}</b></div>
       <div class="kpi"><span>Delivered</span><b>${L.filter((p) => p.status === "Delivered").length}</b></div><div class="kpi"><span>Ending ≤ 30 days</span><b>${due.length}</b></div></div>
       <div class="controls"><input type="search" placeholder="Search projects, clients, countries…" id="pq"><select id="ps"><option value="">All statuses</option>${P_STATUS.map((s) => `<option>${s}</option>`).join("")}</select></div>
@@ -153,6 +153,33 @@
         <div class="bar" title="${+p.progress || 0}%"><i style="width:${Math.min(100, +p.progress || 0)}%"></i></div>
         <div class="row"><span>${fmtDate(p.start)} → ${fmtDate(p.end)}${p.status === "Ongoing" && n != null && n >= 0 && n <= 30 ? ` <span class="tag orange">${n} d left</span>` : ""}</span><b style="color:var(--ink)">${p.budget ? money(p.budget, p.currency) : ""}</b></div></div>`;
     };
+    /* roadmap: one line per project on a month timeline, today marked */
+    const roadmap = (F) => {
+      const dated = F.filter((p) => parseD(p.start) || parseD(p.end)), undated = F.filter((p) => !parseD(p.start) && !parseD(p.end));
+      const today = new Date(new Date().toDateString());
+      const starts = dated.map((p) => parseD(p.start) || parseD(p.end)), ends = dated.map((p) => parseD(p.end) || parseD(p.start));
+      let from = new Date(Math.min(today, ...starts)), to = new Date(Math.max(today, ...ends));
+      from = new Date(from.getFullYear(), from.getMonth() - 1, 1); to = new Date(to.getFullYear(), to.getMonth() + 2, 1);
+      const span = to - from, pct = (dt) => ((dt - from) / span) * 100;
+      const months = []; for (let m = new Date(from); m < to; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) months.push(new Date(m));
+      const head = months.map((m, i) => { const l = pct(m), w = pct(months[i + 1] || to) - l;
+        return `<div class="rm-m${m.getMonth() === 0 ? " y" : ""}" style="left:${l}%;width:${w}%">${m.getMonth() === 0 || i === 0 ? `<b>${m.getFullYear()}</b>` : ""}${m.toLocaleString("en", { month: "short" })}</div>`; }).join("");
+      const grid = months.map((m) => `<i class="rm-g${m.getMonth() === 0 ? " y" : ""}" style="left:${pct(m)}%"></i>`).join("");
+      const now = `<i class="rm-today" style="left:${pct(today)}%"><span>Today</span></i>`;
+      const rows = dated.sort((a, b) => (parseD(a.start) || parseD(a.end)) - (parseD(b.start) || parseD(b.end))).map((p) => {
+        const s = parseD(p.start) || parseD(p.end), e = parseD(p.end) || parseD(p.start), l = pct(s), w = Math.max(1.2, pct(e) - l), pr = Math.min(100, +p.progress || 0);
+        const n = daysLeft(p.end), soon = p.status === "Ongoing" && n != null && n >= 0 && n <= 30;
+        return `<div class="rm-row" data-id="${esc(p.id)}"><div class="rm-label"><b>${esc(p.name)}</b><span>${esc(p.client)}${p.country ? " · " + esc(p.country) : ""}</span></div>
+          <div class="rm-track">${grid}<div class="rm-bar s-${esc((p.status || "").replace(/\s/g, ""))}" style="left:${l}%;width:${w}%" title="${esc(p.name)} — ${fmtDate(p.start)} → ${fmtDate(p.end)}${pr ? " · " + pr + "%" : ""}">
+            <i style="width:${pr}%"></i><span>${esc(p.status || "")}${pr ? " · " + pr + "%" : ""}${soon ? " · " + n + " d left" : ""}</span></div></div></div>`;
+      }).join("");
+      const legend = ["Lead", "Proposal", "Ongoing", "Delivered", "On hold", "Lost"].map((s) => `<span><i class="s-${s.replace(/\s/g, "")}"></i>${s}</span>`).join("");
+      return `<div class="card roadmap"><div class="rm-legend">${legend}</div><div class="rm-scroll"><div class="rm">
+          <div class="rm-row rm-head"><div class="rm-label"></div><div class="rm-track">${head}</div></div>
+          ${rows || `<div class="empty">No dated project yet.</div>`}
+          <div class="rm-now"><div class="rm-label"></div><div class="rm-track">${now}</div></div></div></div>
+        ${undated.length ? `<p class="small muted" style="margin:14px 0 6px">Without dates — click to add them:</p><div class="proj-grid">${undated.map(card).join("")}</div>` : ""}</div>`;
+    };
     const draw = () => {
       const q = $("#pq").value.toLowerCase(), st = $("#ps").value;
       const F = L.filter((p) => (!st || p.status === st) && (!q || Object.values(p).join(" ").toLowerCase().includes(q)))
@@ -160,8 +187,8 @@
       $$("[data-v]", el).forEach((b) => b.classList.toggle("accent", b.dataset.v === pView));
       $("#plist").innerHTML = !F.length ? `<div class="empty card">No project yet — add your first one.</div>`
         : pView === "board" ? `<div class="board">${["Lead", "Proposal", "Ongoing", "Delivered"].map((s) => { const c = F.filter((p) => p.status === s); return `<div class="col"><h3>${s}<span>${c.length}</span></h3>${c.map(card).join("")}</div>`; }).join("")}</div>`
-        : `<div class="proj-grid">${F.map(card).join("")}</div>`;
-      $$(".proj", el).forEach((c) => c.addEventListener("click", () => editForm({ title: "Edit project", tab: "Projects", obj: L.find((p) => p.id === c.dataset.id), fields: P_FIELDS, after: () => pageProjects(el) })));
+        : roadmap(F);
+      $$(".proj, .rm-row[data-id]", el).forEach((c) => c.addEventListener("click", () => editForm({ title: "Edit project", tab: "Projects", obj: L.find((p) => p.id === c.dataset.id), fields: P_FIELDS, after: () => pageProjects(el) })));
     };
     $("#pq").addEventListener("input", draw); $("#ps").addEventListener("change", draw);
     $$("[data-v]", el).forEach((b) => b.addEventListener("click", () => { pView = b.dataset.v; draw(); }));
