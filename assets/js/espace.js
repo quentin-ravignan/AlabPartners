@@ -716,10 +716,10 @@
   function pageTalents(el) {
     const L = S.list("Talents");
     el.innerHTML = `<div class="top"><div><h1>Talent pool</h1><p class="muted">Experts in education development for your teams and proposals.</p></div><button class="btn accent" id="addT">+ Add a talent</button></div>
-      <div class="tabs">${[["pool", `Pool (${L.length})`], ["find", "Find talent"], ["import", "Quick import"]].map(([k, t]) => `<button data-t="${k}" class="${k === talTab ? "on" : ""}">${t}</button>`).join("")}</div><div id="tt"></div>`;
+      <div class="tabs">${[["pool", `Pool (${L.length})`], ["find", "Find talent"], ["potential", "Potential for projects"], ["import", "Quick import"]].map(([k, t]) => `<button data-t="${k}" class="${k === talTab ? "on" : ""}">${t}</button>`).join("")}</div><div id="tt"></div>`;
     $$("[data-t]", el).forEach((b) => b.addEventListener("click", () => { talTab = b.dataset.t; pageTalents(el); }));
     $("#addT").addEventListener("click", () => editForm({ title: "New talent", tab: "Talents", obj: { added: today(), expertise: ROLES[0] }, fields: T_F, after: () => pageTalents(el) }));
-    ({ pool: talPool, find: talFind, import: talImport })[talTab]($("#tt"), el);
+    ({ pool: talPool, find: talFind, potential: talPotential, import: talImport })[talTab]($("#tt"), el);
   }
   const hue = (s) => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
   function talPool(body, el) {
@@ -742,30 +742,103 @@
     ["kq", "ke", "kc"].forEach((id) => $("#" + id).addEventListener("input", draw));
     draw();
   }
-  function talFind(body) {
-    body.innerHTML = `<p class="muted">Pick a profile and a country: the searches below open ready-made queries on LinkedIn, Google and expert directories. When you find someone, copy their public profile into <b>Quick import</b>.</p>
-      <div class="controls"><select id="fr">${ROLES.map((r) => `<option>${r}</option>`).join("")}</select><select id="fc">${COUNTRIES.map((c) => `<option>${c}</option>`).join("")}</select><input id="fx" placeholder="Extra keyword (e.g. UNICEF, Khmer)"></div>
-      <div class="search-links" id="fl"></div>
-      <p class="small muted" style="margin-top:16px">Only keep professional contact details that people publish themselves, and tell them you hold their details when you first reach out.</p>`;
-    const draw = () => {
-      const r = $("#fr").value, c = $("#fc").value, x = $("#fx").value.trim();
-      const kw = r.replace(/\s*\(.*\)/, "").split(/[\/&]/)[0].trim();
-      const g = (q) => "https://www.google.com/search?q=" + encodeURIComponent(q);
-      const links = [
-        ["LinkedIn — people", "Search profiles (sign-in needed)", "https://www.linkedin.com/search/results/people/?keywords=" + encodeURIComponent(`${kw} education ${c} ${x}`.trim())],
-        ["Google × LinkedIn", "Public LinkedIn profiles", g(`site:linkedin.com/in "${kw}" education "${c}" ${x}`)],
-        ["Consultants with a website", "Personal pages with contact", g(`"${kw}" "education consultant" "${c}" (email OR contact) ${x} -jobs`)],
-        ["Report authors", "People who wrote on the topic", g(`"${kw}" ${c} education report filetype:pdf ${x}`)],
-        ["Google Scholar", "Researchers & academics", "https://scholar.google.com/scholar?q=" + encodeURIComponent(`${kw} ${c} ${x}`)],
-        ["ADB & World Bank consultants", "Names in project documents", g(`"${kw}" consultant ${c} (site:adb.org OR site:worldbank.org) ${x}`)],
-        ["UN agencies", "UNICEF / UNESCO experts", g(`"${kw}" ${c} (site:unicef.org OR site:unesco.org) consultant ${x}`)],
-        ["Devex", "Development professionals", "https://www.devex.com/people?query=" + encodeURIComponent(`${kw} ${c}`)],
-        ["Conference speakers", "CIES, regional forums", g(`"${kw}" ${c} speaker education conference ${x}`)],
-      ];
-      $("#fl").innerHTML = links.map(([t, s, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener"><b>${t}</b><small>${s}</small></a>`).join("");
+  /* ---------- talent matching ---------- */
+  const STOP = new Set("a an the and or of for to in on at by with from into review design study project support phase program programme services technical assistance development consultant consultancy national country final report".split(" "));
+  const keywordsOf = (txt) => [...new Set(String(txt || "").toLowerCase().replace(/[^\p{L}\p{N}\s&-]/gu, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)))];
+  /* score a pool talent against keywords: name/expertise/headline weigh more than the summary */
+  function scoreTalent(t, kws) {
+    const hay = { strong: `${t.expertise} ${t.headline}`.toLowerCase(), mid: `${t.country} ${t.languages}`.toLowerCase(), weak: `${t.summary} ${t.name}`.toLowerCase() };
+    return kws.reduce((sc, k) => sc + (hay.strong.includes(k) ? 3 : 0) + (hay.mid.includes(k) ? 2 : 0) + (hay.weak.includes(k) ? 1 : 0), 0);
+  }
+  const regionName = (cc) => { try { return new Intl.DisplayNames(["en"], { type: "region" }).of(cc); } catch (e) { return cc || ""; } };
+  /* experts who published on the topic (OpenAlex: open catalogue of research & reports) */
+  async function findExperts(query) {
+    const key = "alab-ox:" + query.toLowerCase();
+    try { const c = JSON.parse(sessionStorage.getItem(key) || "null"); if (c) return c; } catch (e) {}
+    const url = "https://api.openalex.org/works?search=" + encodeURIComponent(query) + "&filter=from_publication_date:2012-01-01&per-page=100&select=title,publication_year,authorships,doi,id";
+    const r = await fetch(url); if (!r.ok) throw new Error("Expert search unavailable (" + r.status + ")");
+    const works = (await r.json()).results || [];
+    const by = {};
+    works.forEach((w) => (w.authorships || []).slice(0, 6).forEach((a) => {
+      const id = a.author?.id; if (!id || !a.author.display_name) return;
+      const e = by[id] || (by[id] = { id, name: a.author.display_name, orcid: a.author.orcid || "", inst: "", cc: "", n: 0, last: 0, title: "", url: "" });
+      e.n++; const inst = (a.institutions || [])[0];
+      if (inst && w.publication_year >= e.last) { e.inst = inst.display_name || e.inst; e.cc = (a.countries || [])[0] || inst.country_code || e.cc; }
+      if (w.publication_year >= e.last) { e.last = w.publication_year; e.title = w.title || e.title; e.url = w.doi || w.id; }
+    }));
+    const list = Object.values(by).sort((x, y) => y.n - x.n || y.last - x.last).slice(0, 15);
+    try { sessionStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+    return list;
+  }
+  const guessRole = (txt) => { const KW = [[/m&e|monitoring|evaluation|impact/i, 2], [/reading|literacy|egra/i, 3], [/tvet|vocational|skills|workforce/i, 4], [/early childhood|ecce|ecd\b/i, 5], [/edtech|digital|ict|mobile/i, 6], [/econom/i, 7], [/gender|inclusi|disabilit/i, 8], [/curricul|assessment/i, 9], [/higher education|universit/i, 10], [/emis|data/i, 11], [/teacher|training|professional development/i, 1]];
+    return ROLES[(KW.find(([re]) => re.test(txt)) || [0, 0])[1]]; };
+  function expertCard(e, query, onAdd) {
+    const pool = S.list("Talents"), inPool = pool.some((t) => (t.name || "").toLowerCase() === e.name.toLowerCase());
+    const li = "https://www.linkedin.com/search/results/people/?keywords=" + encodeURIComponent(e.name);
+    return `<div class="card tal ext"><div class="head"><div class="ava" style="background:hsl(${hue(e.name)} 35% 50%)">${esc(e.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase())}</div>
+      <div><b>${esc(e.name)}</b><div class="small muted">${esc(e.inst || "Independent / unknown affiliation")}${e.cc ? " · " + esc(regionName(e.cc)) : ""}</div></div></div>
+      <div class="small"><span class="tag teal">${e.n} publication${e.n > 1 ? "s" : ""} on this</span> <span class="tag">latest ${e.last}</span></div>
+      <p class="small muted" style="margin:0">“${esc((e.title || "").slice(0, 120))}${(e.title || "").length > 120 ? "…" : ""}”</p>
+      <div class="contacts"><a href="${esc(e.id)}" target="_blank" rel="noopener">Profile ↗</a>${e.orcid ? `<a href="${esc(e.orcid)}" target="_blank" rel="noopener">ORCID ↗</a>` : ""}<a href="${esc(li)}" target="_blank" rel="noopener">in LinkedIn search</a></div>
+      <div>${inPool ? `<span class="tag green">In your pool</span>` : `<button class="btn ghost sm" data-addx="${esc(e.id)}">+ Add to pool</button>`}</div></div>`;
+  }
+  function bindAdd(root, list, query, after) {
+    $$("[data-addx]", root).forEach((b) => b.addEventListener("click", async () => {
+      const e = list.find((x) => x.id === b.dataset.addx); b.disabled = true;
+      try {
+        await S.add("Talents", { name: e.name, headline: e.inst || "", expertise: guessRole(query + " " + e.title), country: e.cc ? regionName(e.cc) : "", languages: "", email: "", phone: "", linkedin: "",
+          source: e.id, summary: `${e.n} publication(s) on “${query}”, latest ${e.last}: ${e.title}`.slice(0, 320), rating: "", added: today() });
+        b.outerHTML = `<span class="tag green">Added ✓</span>`; toast("Added to your pool");
+      } catch (er) { alert(er.message); b.disabled = false; }
+    }));
+  }
+  function poolMatches(kws, min = 2) {
+    return S.list("Talents").map((t) => [t, scoreTalent(t, kws)]).filter(([, sc]) => sc >= min).sort((a, b) => b[1] - a[1] || (+b[0].rating || 0) - (+a[0].rating || 0));
+  }
+  const miniTal = ([t, sc]) => `<div class="card tal mini"><div class="head"><div class="ava" style="background:hsl(${hue(t.name)} 45% 45%)">${esc((t.name || "?").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase())}</div>
+      <div><b>${esc(t.name)}</b><div class="small muted">${esc(t.headline || t.expertise)}${t.country ? " · " + esc(t.country) : ""}</div></div></div>
+      <div class="small"><span class="tag green">match ${sc}</span> ${t.rating ? `<span class="stars">${"★".repeat(+t.rating)}</span>` : ""}</div>
+      <div class="contacts">${t.email ? `<a href="mailto:${esc(t.email)}">✉ Email</a>` : ""}${t.linkedin ? `<a href="${esc(t.linkedin)}" target="_blank" rel="noopener">in Profile</a>` : ""}</div></div>`;
+
+  let talQuery = "";
+  function talFind(body, el) {
+    body.innerHTML = `<form class="find-bar" id="ff"><input id="fq2" type="search" placeholder="Keywords — e.g. early grade reading Cambodia, TVET Indonesia, teacher training Philippines" value="${esc(talQuery)}" autofocus><button class="btn accent">Search</button></form>
+      <div id="fres"><p class="muted small">Type a few keywords. You get the people from your pool who fit, then experts who published on the topic (open research & report catalogue), with a one-click “Add to pool”.</p></div>`;
+    const run = async () => {
+      const q = $("#fq2").value.trim(); talQuery = q; if (!q) return;
+      const kws = keywordsOf(q), mine = poolMatches(kws, 1);
+      $("#fres").innerHTML = `<h3>From your pool <span class="muted small">(${mine.length})</span></h3>${mine.length ? `<div class="tal-grid">${mine.slice(0, 9).map(miniTal).join("")}</div>` : `<p class="muted small">Nobody in your pool matches yet.</p>`}
+        <h3 style="margin-top:22px">Experts who published on this</h3><div id="fx2"><p class="muted small">Searching…</p></div>
+        <p class="small muted" style="margin-top:14px"><a href="https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(q)}" target="_blank" rel="noopener">Also search LinkedIn for “${esc(q)}” ↗</a> · Only keep contact details people publish themselves.</p>`;
+      try {
+        const list = await findExperts(q);
+        $("#fx2").innerHTML = list.length ? `<div class="tal-grid">${list.map((e) => expertCard(e, q)).join("")}</div>` : `<p class="muted small">No published expert found — try broader keywords.</p>`;
+        bindAdd($("#fx2"), list, q);
+      } catch (e) { $("#fx2").innerHTML = `<div class="notice err">${esc(e.message)}</div>`; }
     };
-    ["fr", "fc", "fx"].forEach((id) => $("#" + id).addEventListener("input", draw));
-    draw();
+    $("#ff").addEventListener("submit", (e) => { e.preventDefault(); run(); });
+    if (talQuery) run();
+  }
+  /* people suggested automatically for each tracked project (lead, proposal, ongoing) */
+  function talPotential(body) {
+    const P = S.list("Projects").filter((p) => ["Lead", "Proposal", "Ongoing"].includes(p.status));
+    if (!P.length) { body.innerHTML = `<div class="empty card">No tracked project yet. Projects with status Lead, Proposal or Ongoing get suggested people here.</div>`; return; }
+    body.innerHTML = `<p class="muted small">For every project you track, people are searched automatically from its title, country and notes.</p>` +
+      P.map((p, i) => `<div class="card pot"><div class="controls" style="justify-content:space-between;margin:0 0 10px"><div><span class="tag ${P_COLOR[p.status] || ""}">${esc(p.status)}</span> <b>${esc(p.name)}</b><span class="small muted"> · ${esc(p.client || "")}${p.country ? " · " + esc(p.country) : ""}</span></div>
+        <button class="btn ghost sm" data-goq="${esc(p.name + " " + (p.country || ""))}">Refine search</button></div><div id="pot${i}"><p class="muted small">Searching…</p></div></div>`).join("");
+    $$("[data-goq]", body).forEach((b) => b.addEventListener("click", () => { talQuery = b.dataset.goq; talTab = "find"; pageTalents(body.closest("#page")); }));
+    P.forEach(async (p, i) => {
+      const box = $("#pot" + i, body), kws = keywordsOf(`${p.name} ${p.country} ${p.notes}`);
+      const q = keywordsOf(`${p.name} ${p.country}`).slice(0, 6).join(" ");
+      const mine = poolMatches(kws, 3).slice(0, 4); /* country alone is not enough */
+      let ext = [];
+      try { ext = (await findExperts(q)).slice(0, 4); } catch (e) {}
+      if (!box) return;
+      box.innerHTML = `${mine.length ? `<div class="small muted" style="margin-bottom:6px">From your pool</div><div class="tal-grid">${mine.map(miniTal).join("")}</div>` : ""}
+        ${ext.length ? `<div class="small muted" style="margin:12px 0 6px">Published experts</div><div class="tal-grid">${ext.map((e) => expertCard(e, q)).join("")}</div>` : ""}
+        ${!mine.length && !ext.length ? `<p class="muted small">No match yet — add notes or keywords to the project.</p>` : ""}`;
+      bindAdd(box, ext, q);
+    });
   }
   function talImport(body, el) {
     body.innerHTML = `<div class="aide"><div class="card"><h3>Paste a public profile</h3><p class="small muted">Paste the text of a LinkedIn profile, a bio, a report's author note or an email signature. The card fills itself in: name, email, phone, LinkedIn, languages, country and expertise. Check it, then save.</p>
