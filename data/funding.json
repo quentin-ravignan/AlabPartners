@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T10:19:34Z",
+ "updated": "2026-12-02T17:31:42Z",
  "items": [
   {
    "id": "wb-OP00483727",
@@ -219,9 +219,9 @@
    "region": "",
    "amount": "",
    "deadline": null,
-   "summary": "News of 2026-11-15 (chinadailyhk) about a call, tender or funding.",
+   "summary": "News of 2026-11-16 (chinadailyhk) about a call, tender or funding.",
    "eligibility": "",
-   "published": "2026-11-15",
+   "published": "2026-11-16",
    "score": 9,
    "first_seen": "2026-12-01"
   },
@@ -352,6 +352,37 @@
    "published": "02-Nov-2026",
    "score": 8,
    "first_seen": "2026-12-01"
+  },
+  {
+   "id": "wb-OP00484867",
+   "title": "Medical device for eye sight and ear checking",
+   "funder": "World Bank",
+   "source": "World Bank procurement",
+   "type": "Procurement",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484867",
+   "region": "Lao People's Democratic Republic",
+   "amount": "",
+   "deadline": null,
+   "summary": "Contract Award · Lao PDR Global Partnership for Education III: Learning and Equity Acceleration Project · Request for Quotations",
+   "eligibility": "Firms or individual consultants depending on the notice",
+   "published": "01-Dec-2026",
+   "score": 8,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "id": "fn-ffe0518a0cf5",
+   "title": "Bhumi Fellowship for Education Change Leaders (India)",
+   "funder": "",
+   "source": "fundsforNGOs",
+   "type": "Call for proposals",
+   "url": "https://www2.fundsforngos.org/fellowships/bhumi-fellowship-for-education-change-leaders-india/",
+   "region": "India",
+   "amount": "",
+   "deadline": "2026-12-25",
+   "summary": "The Bhumi Fellowship is a two-year, full-time program designed for young adults aged 20–30 who are passionate about transforming the landscape of Indian education by teaching in government schools. Offering a monthly stipend of ₹30,000, this fellowship operates in Chennai, Coimbatore, Trichy, and Anaimalai. The application deadline for the 2027 cohort is 25 December 2026. The post Bhumi Fellowship",
+   "eligibility": "",
+   "score": 7,
+   "first_seen": "2026-12-02"
   },
   {
    "id": "eu-ERASMUS-EDU-2027-CBHE-REGION-5a",
@@ -606,6 +637,54 @@
    "first_seen": "2026-12-01"
   },
   {
+   "id": "wb-OP00484868",
+   "title": "AI-powered digital angiography system for Osh State University",
+   "funder": "World Bank",
+   "source": "World Bank procurement",
+   "type": "Procurement",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484868",
+   "region": "Kyrgyz Republic",
+   "amount": "",
+   "deadline": null,
+   "summary": "Contract Award · Higher Education Quality and Innovation Project · Request for Bids",
+   "eligibility": "Firms or individual consultants depending on the notice",
+   "published": "01-Dec-2026",
+   "score": 7,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "id": "wb-OP00484908",
+   "title": "Mass Spectrometers for the KNU CoE",
+   "funder": "World Bank",
+   "source": "World Bank procurement",
+   "type": "Procurement",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484908",
+   "region": "Kyrgyz Republic",
+   "amount": "",
+   "deadline": null,
+   "summary": "Contract Award · Higher Education Quality and Innovation Project · Request for Bids",
+   "eligibility": "Firms or individual consultants depending on the notice",
+   "published": "01-Dec-2026",
+   "score": 7,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "id": "wb-OP00484557",
+   "title": "1.5 Tesla 48-channel MRI scanner for the Osh State University",
+   "funder": "World Bank",
+   "source": "World Bank procurement",
+   "type": "Procurement",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484557",
+   "region": "Kyrgyz Republic",
+   "amount": "",
+   "deadline": null,
+   "summary": "Contract Award · Higher Education Quality and Innovation Project · Request for Bids",
+   "eligibility": "Firms or individual consultants depending on the notice",
+   "published": "30-Nov-2026",
+   "score": 7,
+   "first_seen": "2026-12-02"
+  },
+  {
    "id": "wb-OP00479771",
    "title": "National Procurement Consultant to support PMU",
    "funder": "World Bank · Department of Planning, Ministry of Finance",
@@ -636,6 +715,22 @@
    "published": "29-Nov-2026",
    "score": 6,
    "first_seen": "2026-12-01"
+  },
+  {
+   "id": "wb-OP00484822",
+   "title": "Senior Project Coordinator",
+   "funder": "World Bank · Department of Planning, Ministry of Finance",
+   "source": "World Bank procurement",
+   "type": "Tender / EOI",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484822",
+   "region": "Lao People's Democratic Republic",
+   "amount": "",
+   "deadline": "2026-12-16",
+   "summary": "Request for Expression of Interest · Lao PDR Southeast Asia Disaster Risk Management Project II · Individual Consultant Selection",
+   "eligibility": "Firms or individual consultants depending on the notice",
+   "published": "01-Dec-2026",
+   "score": 6,
+   "first_seen": "2026-12-02"
   },
   {
    "id": "wb-OP00481995",
