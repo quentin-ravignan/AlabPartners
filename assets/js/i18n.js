@@ -5,6 +5,7 @@
 (function () {
   const FIL = {
     // nav
+    "About Alab Partners · What we do": "Tungkol sa Alab Partners · Ang aming ginagawa",
     "What we do": "Ang aming ginagawa",
     "About": "Tungkol sa amin",
     "Projects": "Mga proyekto",
