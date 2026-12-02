@@ -180,3 +180,17 @@ tr.click { cursor: pointer; } tr.click:hover td { background: #faf8f4; }
 .rm-today { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--accent); }
 .rm-today span { position: absolute; bottom: 4px; left: 4px; font-size: .66rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; background: #fff; padding: 0 3px; }
 @media (max-width: 700px) { .rm-row, .rm-now { grid-template-columns: 170px 1fr; } }
+
+/* ---- donut charts ---- */
+.donut { display: grid; grid-template-columns: 1fr; gap: 14px; justify-items: center; }
+.donut ul { width: 100%; }
+.donut svg { width: 100%; max-width: 190px; }
+.donut ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .84rem; }
+.donut li { display: grid; grid-template-columns: 12px 1fr auto auto; gap: 8px; align-items: center; }
+.donut li i { width: 12px; height: 12px; border-radius: 3px; }
+.donut li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.donut li small { color: var(--muted); min-width: 70px; text-align: right; }
+@media (max-width: 560px) { .donut { grid-template-columns: 1fr; justify-items: center; } .donut ul { width: 100%; } }
+.form .chk { flex-direction: row; align-items: center; gap: 8px; }
+.scan-prev { max-height: 300px; overflow: hidden; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 12px; text-align: center; background: #f6f2ea; }
+.scan-prev img { max-width: 100%; max-height: 300px; object-fit: contain; }

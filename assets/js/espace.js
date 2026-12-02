@@ -337,6 +337,145 @@
       ${pts.map((p, k) => `<circle cx="${x(k)}" cy="${y(p.i)}" r="3" fill="#2f6f68"><title>Received to date: ${money(p.i)}</title></circle><text x="${x(k)}" y="${H - 22}" font-size="11" text-anchor="middle" fill="#77726a">${new Date(2000, k).toLocaleString("en", { month: "short" })}</text>`).join("")}
       <line x1="30" x2="${W - 30}" y1="200" y2="200" stroke="#c9c1b3"/></svg>`;
   }
+  /* donut ("camembert") with legend: rows = [[label, value], ...] */
+  function donut(rows, title) {
+    rows = rows.filter((r) => r[1] > 0).sort((a, b) => b[1] - a[1]);
+    const total = rows.reduce((s, r) => s + r[1], 0);
+    if (!total) return `<p class="muted small">No data yet.</p>`;
+    const R = 80, C = 2 * Math.PI * R; let off = 0;
+    const segs = rows.map(([k, v], i) => { const len = (v / total) * C, s = `<circle r="${R}" cx="110" cy="110" fill="none" stroke="${CAT_COLORS[i % CAT_COLORS.length]}" stroke-width="34"
+        stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 110 110)"><title>${esc(k)}: ${money(v)} (${Math.round((v / total) * 100)}%)</title></circle>`; off += len; return s; }).join("");
+    return `<div class="donut"><svg viewBox="0 0 220 220" role="img" aria-label="${esc(title)}">${segs}
+        <text x="110" y="104" text-anchor="middle" font-size="12" fill="#77726a">Total</text><text x="110" y="126" text-anchor="middle" font-size="18" font-weight="700" fill="#1e1d1b">${money(total)}</text></svg>
+      <ul>${rows.map(([k, v], i) => `<li><i style="background:${CAT_COLORS[i % CAT_COLORS.length]}"></i><span>${esc(k)}</span><b>${Math.round((v / total) * 100)}%</b><small>${money(v)}</small></li>`).join("")}</ul></div>`;
+  }
+
+  /* ---------- receipt scanner: photo -> text (Tesseract.js, runs in the browser) -> prefilled entry ---------- */
+  function loadOCR() {
+    return new Promise((res, rej) => {
+      if (window.Tesseract) return res(window.Tesseract);
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+      s.onload = () => res(window.Tesseract); s.onerror = () => rej(new Error("Could not load the receipt reader"));
+      document.head.appendChild(s);
+    });
+  }
+  const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  function parseReceipt(text) {
+    const lines = text.split(/\n/).map((l) => l.trim()).filter(Boolean);
+    const num = (s) => +String(s).replace(/[,\s](?=\d{3}\b)/g, "").replace(/,/g, "");
+    const NUM = /(\d{1,3}(?:[,\s]\d{3})+(?:\.\d{2})?|\d+\.\d{2}|\d+)/g;
+    // amount: the "total / amount due" line wins, else the largest decimal amount
+    let amount = 0;
+    const pri = [/grand\s*total/i, /amount\s*due|total\s*due|balance\s*due|total\s*amount|amount\s*paid/i, /^(?!.*sub).*\btotal\b/i];
+    for (const re of pri) {
+      const l = lines.filter((x) => re.test(x)).pop();
+      if (l) { const m = l.match(NUM); if (m) { amount = num(m[m.length - 1]); if (amount) break; } }
+    }
+    if (!amount) amount = Math.max(0, ...(text.match(/\d{1,3}(?:,\d{3})*\.\d{2}/g) || []).map(num));
+    // date
+    let date = "";
+    const iso = text.match(/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/);
+    const dmy = text.match(/\b(\d{1,2})[-/.](\d{1,2})[-/.](20\d{2}|\d{2})\b/);
+    const named = text.match(/\b(\d{1,2})?\s*-?\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*-?\s*(\d{1,2})?,?\s*(20\d{2})\b/i);
+    if (iso) date = `${iso[1]}-${pad(+iso[2])}-${pad(+iso[3])}`;
+    else if (named) date = `${named[4]}-${pad(MONTHS.indexOf(named[2].toLowerCase().slice(0, 3)) + 1)}-${pad(+(named[1] || named[3] || 1))}`;
+    else if (dmy) { let a = +dmy[1], b = +dmy[2], y = dmy[3].length === 2 ? "20" + dmy[3] : dmy[3];
+      if (a <= 12 && b > 12) [a, b] = [b, a]; /* PH receipts are mm/dd/yyyy */ else if (a <= 12 && b <= 12) [a, b] = [b, a];
+      date = `${y}-${pad(b)}-${pad(a)}`; }
+    if (date && isNaN(new Date(date))) date = "";
+    // currency
+    const currency = /₱|\bphp\b|\bpeso/i.test(text) ? "PHP" : /€|\beur\b/i.test(text) ? "EUR" : /\busd\b|us\$/i.test(text) ? "USD"
+      : /\bvat\b|\btin\b|philippines|manila|cebu|davao/i.test(text) ? "PHP" : /\$/.test(text) ? "USD" : "PHP";
+    // merchant: first line with real letters
+    const merchant = (lines.find((l) => /[a-z]{3,}/i.test(l) && !/receipt|invoice|official|tin\b|vat reg/i.test(l)) || "").replace(/[^\w&'.,\- ]/g, "").trim().slice(0, 60);
+    return { amount, date, currency, merchant, category: catOf(text) };
+  }
+  function scanReceipt(fields, after) {
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*"; inp.setAttribute("capture", "environment");
+    inp.onchange = async () => {
+      const file = inp.files[0]; if (!file) return;
+      const url = URL.createObjectURL(file);
+      modal(`<h2>📷 Reading the receipt…</h2><div class="scan-prev"><img src="${url}" alt="Receipt photo"></div><p class="muted small" id="ocrSt">Loading the reader…</p><div class="bar"><i id="ocrBar" style="width:5%"></i></div>`);
+      try {
+        const T = await loadOCR();
+        const r = await T.recognize(file, "eng", { logger: (m) => { if (m.status === "recognizing text") { const b = $("#ocrBar"); if (b) b.style.width = Math.round(m.progress * 100) + "%"; const st = $("#ocrSt"); if (st) st.textContent = "Reading the text… " + Math.round(m.progress * 100) + "%"; } } });
+        const g = parseReceipt(r.data.text || "");
+        editForm({ title: "New expense — check the scanned details", tab: "Finances",
+          obj: { type: "Expense", status: "Paid", date: g.date || today(), amount: g.amount ? String(g.amount) : "", currency: g.currency, category: g.category, label: g.merchant ? g.merchant : "Receipt" },
+          fields, after });
+        toast(g.amount ? "Receipt read — please check before saving" : "Could not find the total — please type it");
+      } catch (e) { alert("Scan failed: " + e.message); }
+      finally { setTimeout(() => URL.revokeObjectURL(url), 60000); }
+    };
+    inp.click();
+  }
+  /* ---------- project bill (invoice) ---------- */
+  function billDialog(P, L, after) {
+    const yr = new Date().getFullYear();
+    const n = L.filter((f) => /ALAB-\d{4}-\d+/.test(f.label || "") && (f.label || "").includes("ALAB-" + yr)).length + 1;
+    const due = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+    modal(`<h2>🧾 Generate a project bill</h2><form class="form" id="billF">
+      <label class="full">Project<select name="project"><option value="">— choose —</option>${P.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("")}</select></label>
+      <label>Bill to<input name="client" required></label><label>Invoice no.<input name="no" value="ALAB-${yr}-${String(n).padStart(3, "0")}"></label>
+      <label>Invoice date<input name="date" type="date" value="${today()}"></label><label>Due date<input name="due" type="date" value="${due}"></label>
+      <label class="full">Period / service<input name="period" placeholder="e.g. Consulting services, November ${yr}"></label>
+      <label>Working days<input name="days" type="number" step="any" value="0"></label><label>Daily rate<input name="rate" type="number" step="any" value="0"></label>
+      <label>Per diem / expenses<input name="perdiem" type="number" step="any" value="0"></label><label>Currency<select name="currency">${CURRENCIES.map((c) => `<option>${c}</option>`).join("")}</select></label>
+      <label class="full">Payment details<textarea name="pay" rows="3" placeholder="Bank name, account name, account number, SWIFT…"></textarea></label>
+      <label class="full chk"><input type="checkbox" name="record" checked> Add it to Finances as “Invoiced — unpaid”</label>
+      <div class="actions"><b id="billTotal">Total: —</b><button class="btn accent" type="submit">Preview & print</button></div></form>`, (root, close) => {
+      const f = $("#billF", root);
+      try { f.pay.value = localStorage.getItem("alab-bill-pay") || ""; } catch (e) {}
+      const tot = () => (+f.days.value || 0) * (+f.rate.value || 0) + (+f.perdiem.value || 0);
+      const show = () => ($("#billTotal", root).textContent = "Total: " + money(tot(), f.currency.value));
+      f.project.addEventListener("change", () => { const p = P.find((x) => x.id === f.project.value); if (!p) return;
+        f.client.value = p.client || ""; f.rate.value = p.dailyRate || 0; f.currency.value = p.currency || "USD"; if (!+f.days.value) f.days.value = 0; show(); });
+      f.addEventListener("input", show); show();
+      f.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const p = P.find((x) => x.id === f.project.value) || { name: "" };
+        const b = { no: f.no.value.trim(), date: f.date.value, due: f.due.value, client: f.client.value.trim(), project: p.name, period: f.period.value.trim(),
+          days: +f.days.value || 0, rate: +f.rate.value || 0, perdiem: +f.perdiem.value || 0, currency: f.currency.value, pay: f.pay.value.trim() };
+        try { localStorage.setItem("alab-bill-pay", b.pay); } catch (er) {}
+        printBill(b);
+        if (f.record.checked && tot() > 0) {
+          await S.add("Finances", { date: b.date, type: "Income", category: "Fees", project: b.project, label: `Invoice ${b.no} — ${b.client}`, amount: String(tot()), currency: b.currency, status: "Invoiced — unpaid", usd: "" });
+          toast("Bill recorded in Finances");
+        }
+        close(); after();
+      });
+    });
+  }
+  function printBill(b) {
+    const fmt = (v) => money(v, b.currency), total = b.days * b.rate + b.perdiem;
+    const lines = [b.days && b.rate ? [`${b.period || "Consulting services"}${b.project ? " — " + b.project : ""}`, `${b.days} day${b.days > 1 ? "s" : ""} × ${fmt(b.rate)}`, b.days * b.rate] : null,
+      b.perdiem ? ["Per diem / reimbursable expenses", "", b.perdiem] : null].filter(Boolean);
+    const w = window.open("", "_blank");
+    if (!w) return alert("Please allow pop-ups to print the bill.");
+    w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Invoice ${esc(b.no)}</title>
+      <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+      <style>body{font-family:Montserrat,Arial,sans-serif;color:#1e1d1b;margin:0;padding:48px;background:#fff}.inv{max-width:780px;margin:0 auto}
+      .hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1e1d1b;padding-bottom:22px}
+      .wm{font-family:Montserrat;line-height:1;letter-spacing:.06em;font-size:30px}.wm b{color:#9b1c1c;font-weight:500;display:block}.wm span{display:block}
+      h1{font-family:Fraunces,serif;font-size:34px;margin:0;text-align:right}.meta{text-align:right;font-size:13px;color:#45423d;margin-top:6px;line-height:1.7}
+      .two{display:flex;justify-content:space-between;gap:30px;margin:28px 0;font-size:13px;line-height:1.6}.two h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9b1c1c;margin:0 0 6px}
+      table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#77726a;border-bottom:1px solid #d8d1c4;padding:8px 6px}
+      td{padding:12px 6px;border-bottom:1px solid #eee8dc}.num{text-align:right;white-space:nowrap}.tot td{border:0;font-size:16px;font-weight:700;padding-top:18px}
+      .pay{margin-top:30px;font-size:12px;white-space:pre-line;background:#fbf8f3;border:1px solid #e7e1d6;border-radius:8px;padding:14px 16px}.ft{margin-top:36px;font-size:12px;color:#77726a;text-align:center}
+      @media print{body{padding:0}.noprint{display:none}}</style></head><body><div class="inv">
+      <p class="noprint" style="text-align:right"><button onclick="print()" style="font:inherit;padding:8px 16px;border-radius:6px;border:1px solid #1e1d1b;background:#1e1d1b;color:#fff;cursor:pointer">Print / save as PDF</button></p>
+      <div class="hd"><div class="wm"><b>ALAB</b><span>PARTNERS</span></div><div><h1>Invoice</h1><div class="meta">No. <b>${esc(b.no)}</b><br>Date: ${fmtDate(b.date)}<br>Due: ${fmtDate(b.due)}</div></div></div>
+      <div class="two"><div><h3>From</h3><b>Alab Partners</b><br>Love Basillote, Founder<br>${esc(C.email || "")}<br>${esc(C.phone || "")}</div>
+        <div style="text-align:right"><h3>Bill to</h3><b>${esc(b.client || "—")}</b>${b.project ? `<br>Project: ${esc(b.project)}` : ""}</div></div>
+      <table><thead><tr><th>Description</th><th>Detail</th><th class="num">Amount</th></tr></thead><tbody>
+        ${lines.map((l) => `<tr><td>${esc(l[0])}</td><td>${esc(l[1])}</td><td class="num">${fmt(l[2])}</td></tr>`).join("")}
+        <tr class="tot"><td></td><td class="num">Total due</td><td class="num">${fmt(total)}</td></tr></tbody></table>
+      ${b.pay ? `<div class="pay"><b>Payment details</b>\n${esc(b.pay)}</div>` : ""}
+      <div class="ft">Thank you for your trust. · Alab Partners — Education & human capital consulting</div></div>
+      <script>setTimeout(function(){print()},600)<\/script></body></html>`);
+    w.document.close();
+  }
   const hbars = (rows, color) => {
     const max = Math.max(1, ...rows.map((r) => r[1]));
     return rows.length ? `<div class="hbars">${rows.map(([k, v], i) => `<div class="hb"><span>${esc(k)}</span><div class="hb-track"><i style="width:${(v / max) * 100}%;background:${color || CAT_COLORS[i % CAT_COLORS.length]}"></i></div><b>${money(v)}</b></div>`).join("")}</div>` : `<p class="muted small">No data yet.</p>`;
@@ -349,13 +488,36 @@
     let year = pageFinances.year || years[0];
     const fields = () => [["date", "Date", "date"], ["type", "Type", ["Income", "Expense"]], ["category", "Category", [...F_CATS.Income, ...F_CATS.Expense]], ["status", "Status", F_STATUS],
       ["label", "Description", "text", 1], ["amount", "Amount (original currency)", "number"], ["currency", "Currency", CURRENCIES], ["usd", "Amount in USD (leave empty = today's rate)", "number"], ["project", "Project", ["", ...P.map((p) => p.name)], 1]];
-    const add = (type) => editForm({ title: type === "Income" ? "New receipt" : "New expense", tab: "Finances", obj: { date: today(), type, currency: "USD", status: "Paid", category: F_CATS[type][0] }, fields: fields(), after: () => pageFinances(el) });
+    const add = (type) => editForm({ title: "New entry — income or expense", tab: "Finances", obj: { date: today(), type, currency: "USD", status: "Paid", category: F_CATS[type][0] }, fields: fields(), after: () => pageFinances(el) });
     el.innerHTML = `<div class="top"><div><h1>Finances</h1><p class="muted">Contracts, receipts, expenses and receivables, in USD.</p></div>
       <div class="controls" style="margin:0"><select id="fy">${years.map((y) => `<option${y === year ? " selected" : ""}>${y}</option>`).join("")}</select>
-      <button class="btn ghost" id="imp">⬆ Import Excel</button><button class="btn ghost" id="addE">+ Expense</button><button class="btn accent" id="addI">+ Receipt</button></div></div><div id="fbody"></div>`;
+      <button class="btn ghost" id="bill">🧾 Generate project bill</button><button class="btn ghost" id="imp">⬆ Import Excel</button><button class="btn ghost" id="exp">⬇ Export Excel</button><button class="btn ghost" id="scan">📷 Scan a receipt</button><button class="btn accent" id="addN">+ New entry</button></div></div><div id="fbody"></div>`;
     $("#fy").addEventListener("change", (e) => { pageFinances.year = e.target.value; pageFinances(el); });
-    $("#addI").addEventListener("click", () => add("Income")); $("#addE").addEventListener("click", () => add("Expense"));
+    $("#addN").addEventListener("click", () => add("Expense"));
+    $("#scan").addEventListener("click", () => scanReceipt(fields(), () => pageFinances(el)));
     $("#imp").addEventListener("click", () => importExcel(() => pageFinances(el)));
+    $("#bill").addEventListener("click", () => billDialog(P, L, () => pageFinances(el)));
+    $("#exp").addEventListener("click", async () => {
+      try {
+        const XLSX = await loadXLSX(), Yr = L.filter((f) => (f.date || "").startsWith(year)).sort((a, b) => a.date.localeCompare(b.date));
+        const row = (f) => ({ Date: f.date, Description: f.label, Category: f.category, Project: f.project, Status: f.status, Amount: +f.amount || 0, Currency: f.currency, "Amount USD": Math.round(usd(f) * 100) / 100 });
+        const inc = Yr.filter((f) => f.type === "Income"), exp = Yr.filter((f) => f.type === "Expense");
+        const sum = (A, paidOnly) => Math.round(A.filter((f) => !paidOnly || f.status === "Paid").reduce((s, f) => s + usd(f), 0) * 100) / 100;
+        const summary = [["Alab Partners — Finances " + year], [], ["Received (paid income, USD)", sum(inc, true)], ["Invoiced, not yet paid (USD)", Math.round((sum(inc) - sum(inc, true)) * 100) / 100],
+          ["Expenses paid (USD)", sum(exp, true)], ["Net cash (USD)", Math.round((sum(inc, true) - sum(exp, true)) * 100) / 100], [], ["Exported on", today()]];
+        const wb = XLSX.utils.book_new();
+        const ws0 = XLSX.utils.aoa_to_sheet(summary); ws0["!cols"] = [{ wch: 34 }, { wch: 16 }];
+        XLSX.utils.book_append_sheet(wb, ws0, "Summary");
+        const cols = [{ wch: 12 }, { wch: 46 }, { wch: 20 }, { wch: 28 }, { wch: 18 }, { wch: 12 }, { wch: 9 }, { wch: 13 }];
+        const ws1 = XLSX.utils.json_to_sheet(inc.map(row)); ws1["!cols"] = cols; XLSX.utils.book_append_sheet(wb, ws1, "Income");
+        const ws2 = XLSX.utils.json_to_sheet(exp.map(row)); ws2["!cols"] = cols; XLSX.utils.book_append_sheet(wb, ws2, "Expenses");
+        const ws3 = XLSX.utils.json_to_sheet(P.map((p) => ({ Project: p.name, Client: p.client, Country: p.country, Status: p.status, Start: p.start, End: p.end, "Daily rate": +p.dailyRate || 0,
+          "Working days (year)": +p.daysYear || 0, "Per diem": +p.perDiem || 0, "Contract value": contractValue(p), Budget: +p.budget || 0, Currency: p.currency })));
+        ws3["!cols"] = [{ wch: 40 }, { wch: 24 }, { wch: 14 }, { wch: 12 }, { wch: 12 }, { wch: 12 }, { wch: 11 }, { wch: 18 }, { wch: 10 }, { wch: 14 }, { wch: 12 }, { wch: 9 }];
+        XLSX.utils.book_append_sheet(wb, ws3, "Contracts");
+        XLSX.writeFile(wb, `alabpartners-finances-${year}.xlsx`);
+      } catch (e) { alert("Export failed: " + e.message); }
+    });
 
     const Y = L.filter((f) => (f.date || "").startsWith(year));
     const paid = Y.filter((f) => f.status === "Paid");
@@ -373,6 +535,9 @@
     });
     const max = Math.max(1, ...months.map((m) => Math.max(m.i, m.e)));
     const byCat = {}; paid.filter((f) => f.type === "Expense").forEach((f) => { byCat[f.category || "Other expense"] = (byCat[f.category || "Other expense"] || 0) + usd(f); });
+    const byInc = {}; paid.filter((f) => f.type === "Income").forEach((f) => { byInc[f.category || "Other income"] = (byInc[f.category || "Other income"] || 0) + usd(f); });
+    const incBySource = Object.keys(byInc).length < 2;
+    if (incBySource) { for (const k in byInc) delete byInc[k]; paid.filter((f) => f.type === "Income").forEach((f) => { const k = f.project || "Other"; byInc[k] = (byInc[k] || 0) + usd(f); }); }
     const recByProj = (name) => Y.filter((f) => f.type === "Income" && f.status === "Paid" && f.project && (f.project.toLowerCase() === name.toLowerCase() || name.toLowerCase().includes(f.project.toLowerCase()) || f.project.toLowerCase().includes(name.toLowerCase().split(/[\s-]/)[0]))).reduce((s, f) => s + usd(f), 0);
     $("#fbody").innerHTML = `
       <div class="kpis kpis-5">
@@ -385,12 +550,13 @@
       ${contracted ? `<div class="card" style="margin-bottom:16px"><div class="controls" style="justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">Collection progress</h3><span class="small muted">${money(received)} of ${money(contracted)}</span></div>
         <div class="bar" style="height:14px"><i style="width:${Math.min(100, received / contracted * 100)}%;background:linear-gradient(90deg,#2f6f68,#d9a441)"></i></div></div>` : ""}
       <div class="two"><div class="card"><div class="controls" style="justify-content:space-between"><h3 style="margin:0">Month by month</h3><div class="legend"><span><i style="background:#2f6f68"></i>Received</span><span><i style="background:#9b1c1c"></i>Spent</span></div></div>${barsChart(months, max, year)}</div>
-        <div class="card"><h3>Expenses by category</h3>${hbars(Object.entries(byCat).sort((a, b) => b[1] - a[1]))}</div></div>
+        <div class="card"><h3>Expenses by type</h3>${donut(Object.entries(byCat), "Expenses by type")}</div></div>
       <div class="two"><div class="card"><div class="controls" style="justify-content:space-between"><h3 style="margin:0">Cumulative cash</h3><div class="legend"><span><i style="background:#2f6f68"></i>Received</span><span><i style="background:#9b1c1c"></i>Spent</span>${contracted ? `<span><i style="background:#d9a441"></i>Contracted</span>` : ""}</div></div>${cumulChart(months, contracted)}</div>
-        <div class="card"><h3>Contracts — contracted vs received</h3>${contracts.length ? `<table><thead><tr><th>Project</th><th class="num">Rate</th><th class="num">Days</th><th class="num">Contracted</th><th class="num">Received</th></tr></thead><tbody>${contracts.map((p) => { const r = recByProj(p.name), c = contractValue(p);
+        <div class="card"><h3>Income by ${incBySource ? "source" : "type"}</h3>${donut(Object.entries(byInc), "Income")}</div></div>
+      <div class="card" style="margin-bottom:16px"><h3>Contracts — contracted vs received</h3>${contracts.length ? `<table><thead><tr><th>Project</th><th class="num">Rate</th><th class="num">Days</th><th class="num">Contracted</th><th class="num">Received</th></tr></thead><tbody>${contracts.map((p) => { const r = recByProj(p.name), c = contractValue(p);
           return `<tr><td style="white-space:normal">${esc(p.name)}<div class="bar" style="margin-top:4px"><i style="width:${Math.min(100, r / c * 100)}%"></i></div></td><td class="num">${money(p.dailyRate)}</td><td class="num">${esc(p.daysYear)}</td><td class="num">${money(c)}</td><td class="num pos">${money(r)}</td></tr>`; }).join("")}</tbody></table>`
-          : `<p class="muted small">Add a daily rate and working days to your projects (or import your Excel) to follow contracts here.</p>`}</div></div>
-      <div class="controls"><input type="search" id="fq" placeholder="Search entries…"><select id="ft"><option value="">Receipts & expenses</option><option value="Income">Receipts</option><option value="Expense">Expenses</option></select><select id="fs"><option value="">All statuses</option>${F_STATUS.map((s) => `<option>${s}</option>`).join("")}</select>
+          : `<p class="muted small">Add a daily rate and working days to your projects (or import your Excel) to follow contracts here.</p>`}</div>
+      <div class="controls"><input type="search" id="fq" placeholder="Search entries…"><select id="ft"><option value="">Income & expenses</option><option value="Income">Income</option><option value="Expense">Expenses</option></select><select id="fs"><option value="">All statuses</option>${F_STATUS.map((s) => `<option>${s}</option>`).join("")}</select>
       <button class="btn ghost sm" id="csv">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Project</th><th>Status</th><th class="num">Amount</th><th class="num">USD</th></tr></thead><tbody id="ftb"></tbody></table></div>`;
     const drawT = () => {
       const q = $("#fq").value.toLowerCase(), t = $("#ft").value, s = $("#fs").value;
