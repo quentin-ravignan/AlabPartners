@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T03:41:05Z",
+ "updated": "2026-12-06T03:18:24Z",
  "items": [
   {
    "id": "wb-OP00483727",
@@ -272,6 +272,22 @@
    "published": "2026-10-08",
    "score": 9,
    "first_seen": "2026-12-04"
+  },
+  {
+   "id": "wb-OP00485736",
+   "title": "Hiring of Third Party Validation (TPV) Firm for the Verification of Performance Based Conditions (PBCs)",
+   "funder": "World Bank",
+   "source": "World Bank procurement",
+   "type": "Tender / EOI",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485736",
+   "region": "Pakistan",
+   "amount": "",
+   "deadline": null,
+   "summary": "Contract Award · Getting Results: Access and Delivery of Quality Education Services in Punjab Project · Consultant Qualification  Selection",
+   "eligibility": "Firms or individual consultants depending on the notice",
+   "published": "04-Dec-2026",
+   "score": 9,
+   "first_seen": "2026-12-06"
   },
   {
    "id": "wb-OP00482063",
@@ -715,6 +731,22 @@
    "published": "2026-12-03",
    "score": 7,
    "first_seen": "2026-12-03"
+  },
+  {
+   "id": "wb-OP00485593",
+   "title": "Consumables, Laboratory Glassware, and Accessories for Microbiological, Molecular Genetic, and Environmental Research for the KNU CoE",
+   "funder": "World Bank",
+   "source": "World Bank procurement",
+   "type": "Procurement",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485593",
+   "region": "Kyrgyz Republic",
+   "amount": "",
+   "deadline": null,
+   "summary": "Contract Award · Higher Education Quality and Innovation Project · Request for Bids",
+   "eligibility": "Firms or individual consultants depending on the notice",
+   "published": "04-Dec-2026",
+   "score": 7,
+   "first_seen": "2026-12-06"
   },
   {
    "id": "wb-OP00479771",
