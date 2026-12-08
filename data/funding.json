@@ -1,22 +1,6 @@
 {
- "updated": "2026-12-07T03:34:50Z",
+ "updated": "2026-12-08T07:45:34Z",
  "items": [
-  {
-   "id": "wb-OP00483727",
-   "title": "Study Tour to Georgia",
-   "funder": "World Bank · Ministry of Economy and Finance of the Republic of Uzbekistan",
-   "source": "World Bank procurement",
-   "type": "Procurement",
-   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483727",
-   "region": "Uzbekistan",
-   "amount": "",
-   "deadline": "2026-12-04",
-   "summary": "Invitation for Bids · Project Preparation Assistance: Enhancing Access to Tertiary Education through Student Loan Mechanis · Request for Quotations",
-   "eligibility": "Firms or individual consultants depending on the notice",
-   "published": "25-Nov-2026",
-   "score": 9,
-   "first_seen": "2026-12-01"
-  },
   {
    "id": "wb-OP00483078",
    "title": "International Infrastructure Consultant - Early Childhood Infrastructure Study",
@@ -112,6 +96,22 @@
    "published": "19-Nov-2026",
    "score": 9,
    "first_seen": "2026-12-01"
+  },
+  {
+   "id": "wb-OP00485900",
+   "title": "TA for Design of a Teaching at the Right Level (TaRL) Program",
+   "funder": "World Bank · Ministry of Education, Youth and Sports",
+   "source": "World Bank procurement",
+   "type": "Tender / EOI",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485900",
+   "region": "Tuvalu",
+   "amount": "",
+   "deadline": "2026-12-17",
+   "summary": "Request for Expression of Interest · Project Preparation for Pacific Island Countries Teacher Upgrading and Resourcing for the Early Year · Individual Consultant Selection",
+   "eligibility": "Firms or individual consultants depending on the notice",
+   "published": "06-Dec-2026",
+   "score": 9,
+   "first_seen": "2026-12-08"
   },
   {
    "id": "wb-OP00483899",
@@ -288,6 +288,22 @@
    "published": "04-Dec-2026",
    "score": 9,
    "first_seen": "2026-12-06"
+  },
+  {
+   "id": "gn-79aea695deac",
+   "title": "IUC Consulting Strengthens Global University Partnerships through Value-Based In-Country Presence and Partnerships",
+   "funder": "India Education Diary",
+   "source": "Google News",
+   "type": "News",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNREMzdEJnZmxMU21Bb2NZMnpSV1pGV3lJamMxVkJUMDBiMHBYT05xeTh1YzRpc3ozMVBYVDI3ZS1IUDhraWVCMjMzZlM5Z082c1dRQ2J1WGhWVFJZbkFBOE13SERMTFNrdzNyMFE5QV85NkZLWXk0QnI3WndCbGY3ZHBNZUt1bFVQRGsxMnoza2lJTnNxdWRabnZEbldtSG53VVBZekxfMjYwNTg2RC1ZdUtpSjB5LWw4Zk1jU0k2RU9tNkczanNjOWlDWXpSczJRR2xudXNzd3BQVzdCQURr?oc=5",
+   "region": "",
+   "amount": "",
+   "deadline": null,
+   "summary": "News of 2026-12-07 (India Education Diary) about a call, tender or funding.",
+   "eligibility": "",
+   "published": "2026-12-07",
+   "score": 9,
+   "first_seen": "2026-12-08"
   },
   {
    "id": "wb-OP00482063",
