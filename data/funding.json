@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T07:45:34Z",
+ "updated": "2026-12-09T06:49:10Z",
  "items": [
   {
    "id": "wb-OP00483078",
@@ -1066,6 +1066,22 @@
    "published": "2026-11-03",
    "score": 6,
    "first_seen": "2026-12-03"
+  },
+  {
+   "id": "gn-6b030cf0d250",
+   "title": "Asean's $7.1 trillion infrastructure ambition hit by massive funding gap: ADB",
+   "funder": "The Times of India",
+   "source": "Google News",
+   "type": "News",
+   "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPNGktdVFUMGxuZE5pTTl0QVVJajZ2QWQ0T2paZzVubDJlSHFBWGd2ckpvNllZUDVlcjREV2k4Z3V0d1AtMldrX0JSbUhSWWg4VkRRRU1Pck16NUFQRWZrUHNvb3RuckU1Q3p0Mzg5dGdscWpMYXNTcHJhOU5fazBTc3p5Z1Uzb1lya09HNzBGbjI5TjFqQkJXa0VfeGdFRWlhR2FlVDZ4THBpT29vVU5wVjJqQW5qc3ZxNDNncmcxT3FSWjdYaElNT1VpVEpoT3dhVGpTSHk3MVN3UHdLb2pYU05IczJqdi1ZR0hJQzctMmVPNUJ5NGVNWThpdFLSAYICQVVfeXFMUDMwRDhDQTc0NUlsa0FHSDROd0duTUNSMVJ4NXpNR182Z3lrYTdCWDZDbmdPR093LWxNcVVfR0w5S1ZXek52RllBZ0NZX0pBeWstclIyOXoyY1lhV0h0TVZzUHRQeC1pdG5Lby1LbFFBcHdrUjU3M1hPZ0FzQUpTa05BcDhyUy1EaFpOVllQMjViUFBvQUJvdFNRZHprWHYzWjRMYVA5NFZ0Ykd1MHFTMkFqMnktcGw1QVlBaXJRcnlPb0RZRFNnMUJWN0tubWdvTkE2QWJGVksyRFVXdzlJZVdtSS1pOE1GcEc0eUhRX0RldUNDTEJkRXN5VFk2WjhLY1FR?oc=5",
+   "region": "",
+   "amount": "$7.1",
+   "deadline": null,
+   "summary": "News of 2026-11-10 (The Times of India) about a call, tender or funding.",
+   "eligibility": "",
+   "published": "2026-11-10",
+   "score": 6,
+   "first_seen": "2026-12-09"
   }
  ]
 }
