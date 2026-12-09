@@ -6,7 +6,7 @@ window.LP_CONFIG = {
   /* Public contact. Leave email empty until the company address exists:
      the contact form then falls back to LinkedIn. */
   email: "love@alabpartners.com",
-  phone: "",
+  phone: "",  // not published (request from Love, Dec 2026)
   linkedin: "https://www.linkedin.com/in/lovebasillote/",
 
   /* ---- Private workspace (Google sign-in) --------------------------------

@@ -466,7 +466,7 @@
       @media print{body{padding:0}.noprint{display:none}}</style></head><body><div class="inv">
       <p class="noprint" style="text-align:right"><button onclick="print()" style="font:inherit;padding:8px 16px;border-radius:6px;border:1px solid #1e1d1b;background:#1e1d1b;color:#fff;cursor:pointer">Print / save as PDF</button></p>
       <div class="hd"><div class="wm"><b>ALAB</b><span>PARTNERS</span></div><div><h1>Invoice</h1><div class="meta">No. <b>${esc(b.no)}</b><br>Date: ${fmtDate(b.date)}<br>Due: ${fmtDate(b.due)}</div></div></div>
-      <div class="two"><div><h3>From</h3><b>Alab Partners</b><br>Love Basillote, Founder<br>${esc(C.email || "")}<br>${esc(C.phone || "")}</div>
+      <div class="two"><div><h3>From</h3><b>Alab Partners</b><br>Love Basillote, Founder<br>${esc(C.email || "")}${C.phone ? "<br>" + esc(C.phone) : ""}</div>
         <div style="text-align:right"><h3>Bill to</h3><b>${esc(b.client || "—")}</b>${b.project ? `<br>Project: ${esc(b.project)}` : ""}</div></div>
       <table><thead><tr><th>Description</th><th>Detail</th><th class="num">Amount</th></tr></thead><tbody>
         ${lines.map((l) => `<tr><td>${esc(l[0])}</td><td>${esc(l[1])}</td><td class="num">${fmt(l[2])}</td></tr>`).join("")}
