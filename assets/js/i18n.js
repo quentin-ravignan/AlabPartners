@@ -124,7 +124,26 @@
     "Department of Education": "Kagawaran ng Edukasyon",
     // partners
     "Partners & network": "Mga katuwang at network",
-    "Organizations we have worked with.": "Mga organisasyong nakatrabaho namin.",
+    "A network of diaspora experts.": "Isang network ng mga eksperto mula sa diaspora.",
+    "Diaspora experts with expertise in education and human capital development.":
+      "Mga eksperto mula sa diaspora na may kadalubhasaan sa edukasyon at pagpapaunlad ng human capital.",
+    "Skilled in qualitative and quantitative research and analysis.":
+      "Bihasa sa qualitative at quantitative na pananaliksik at pagsusuri.",
+    "They bring comparative approaches to solving developing country challenges.":
+      "Nagdadala sila ng mga paghahambing na pamamaraan sa paglutas ng mga hamon ng mga umuunlad na bansa.",
+    "They feel strongly about shared prosperity in their countries of origin.":
+      "Malalim ang kanilang malasakit sa pinagsasaluhang kaunlaran ng kanilang mga bansang pinagmulan.",
+    "Organizations we have worked with": "Mga organisasyong nakatrabaho namin",
+    // join the expert network
+    "Join us": "Sumali",
+    "Join our network": "Sumali sa aming network",
+    "Be an Alab Partner.": "Maging Alab Partner.",
+    "Stoke your passion for development and join our network of diaspora experts.":
+      "Pag-alabin ang iyong malasakit sa kaunlaran at sumali sa aming network ng mga eksperto mula sa diaspora.",
+    "Join the expert network": "Sumali sa network ng mga eksperto",
+    "Country of origin / based in": "Bansang pinagmulan / kasalukuyang tirahan",
+    "Your field of expertise, current role, languages, and a link to your CV or LinkedIn profile.":
+      "Ang iyong larangan ng kadalubhasaan, kasalukuyang posisyon, mga wika, at link sa iyong CV o LinkedIn profile.",
     "Workforce development": "Workforce development",
     // contact
     "Let's talk about your next project.": "Pag-usapan natin ang inyong susunod na proyekto.",
