@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T06:49:10Z",
+ "updated": "2026-12-10T10:28:50Z",
  "items": [
   {
    "id": "wb-OP00483078",
@@ -1082,6 +1082,22 @@
    "published": "2026-11-10",
    "score": 6,
    "first_seen": "2026-12-09"
+  },
+  {
+   "id": "gn-b3cc81f53bb7",
+   "title": "Jordan secures $7.9mn Norwegian grant to support inclusive education",
+   "funder": "IntelliNews",
+   "source": "Google News",
+   "type": "News",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOLUMyUEN5Y2dpZzlBR0V4QWtxVm00eEpRWldOSkJpVjZFd3paNGNpWWIwRmlJTHJfeTZhMFdEajRNRUF0bWgwZUpPTElSV2dxaGctZldQdW5TcXdZVzIzbWdnalo4d0pMVjdMTTdpOWI1NHM1QnhQLTZsanV2SmhKWjdjLWJCUWw5NE0wUC02cWh3OWVPT015VjRKSkE?oc=5",
+   "region": "",
+   "amount": "$7.9m",
+   "deadline": null,
+   "summary": "News of 2026-12-09 (IntelliNews) about a call, tender or funding.",
+   "eligibility": "",
+   "published": "2026-12-09",
+   "score": 6,
+   "first_seen": "2026-12-10"
   }
  ]
 }
