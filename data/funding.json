@@ -1,22 +1,6 @@
 {
- "updated": "2026-12-11T11:37:19Z",
+ "updated": "2026-12-12T11:53:06Z",
  "items": [
-  {
-   "id": "wb-OP00480095",
-   "title": "Project Manager #3 (Long-Term)",
-   "funder": "World Bank · Ministry of Education and Training",
-   "source": "World Bank procurement",
-   "type": "Tender / EOI",
-   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00480095",
-   "region": "Tonga",
-   "amount": "",
-   "deadline": "2026-12-08",
-   "summary": "Request for Expression of Interest · Tonga Safe and Resilient Schools Project · Individual Consultant Selection",
-   "eligibility": "Firms or individual consultants depending on the notice",
-   "published": "26-Nov-2026",
-   "score": 9,
-   "first_seen": "2026-12-01"
-  },
   {
    "id": "wb-OP00479209",
    "title": "Review of Multimedia Classroom Program & Need Assessment for ICT Training Focusing AI",
@@ -180,14 +164,14 @@
   {
    "id": "gn-9be9863dd652",
    "title": "8 Foundations Funding Early Literacy in South Asia and the Local NGOs Behind the Work",
-   "funder": "fundsforNGOs",
+   "funder": "fundsforNGOs - Grants and Resources for Sustainability",
    "source": "Google News",
    "type": "News",
    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPZndaVzk3NFNSZWlPMnZIM3F0TXNGSlpieHphX3BVQUtaM0RsTTRLVTB0OW1MQjA3bjNwbUhTMXBfWVNHYm95RTRXVmxYdmMzaDRCeEc4ZUZkNGNBamNGTXk0ZDZlVjNSa2xzSi1lMXp6U0tOTmpneUZLdXB2alJlTTBCWkFKZndiN3pWeHB5a1g5bEQwdXh6b1RSeWZKaVVGY2VsM0JBS1A3U0RDWjJnRlB6MFpzSzhJWEU2TzNHcXlBRlVlS1A5a21vTzJJWE9RSDM5ZHFqeDJUMnQyZ0UwZ3dKTnhyelFj0gHuAUFVX3lxTFBJbmxqd1FUYXZvbE1OQnJ6OXFrZUlLWlFaY1JtTXdHTHJBdTlJS3hibjJvNUhiOG9yc2VSa2ktSG50dlR6UjhjRWlBNzA1MTVyZXZaeVdTM1JpRmFnalhPbzNTUXN2MnFJekR6ZFlURGJwQzhJX1hRbW05YWs5Y0FwU3VETldJdGdHMVhNSmJxUTYtRmVEN25XeTFWaHZfSEdkN2txMDViZHRWcGZILVIzdzNzd0pkbmRycFprbHdpNGZoNGFkVzlLUmZkcEFEY1hHYm9DYmJmeFFHeE56Wm9NUnVGdXJfckphSW83aUE?oc=5",
    "region": "",
    "amount": "",
    "deadline": null,
-   "summary": "News of 2026-11-27 (fundsforNGOs) about a call, tender or funding.",
+   "summary": "News of 2026-11-27 (fundsforNGOs - Grants and Resources for Sustainability) about a call, tender or funding.",
    "eligibility": "",
    "published": "2026-11-27",
    "score": 9,
@@ -288,6 +272,22 @@
    "published": "2026-12-07",
    "score": 9,
    "first_seen": "2026-12-08"
+  },
+  {
+   "id": "gn-1f00e2fe4cf0",
+   "title": "7 Asian Philanthropists and the Education Initiatives They’ve Chosen to Fund",
+   "funder": "fundsforNGOs",
+   "source": "Google News",
+   "type": "News",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPRG4xOXplSVRVNGplV0VBdmtBUWNXV0E4TjEteEZoR0x0UXVvbHBLYVB6SmZiRmthdDZ6bFNfLTcyY2ZXUXRnNHZ0cDdqMmZzN3U2U1RwdTVnMndPR1JQMU1SYXo3aFpwQ3BmMnZPZG1LR3F0aEFaYzVDZkY1LV92dWFQYVV5LWlUN19TWEV6SWQxaVR6V05GUFhkMkR1X0FCQ3RQWWlBUVYxY29CYXRDVVVMZHRiVmFpXzJGSExlcDg2bHE1Q3c?oc=5",
+   "region": "",
+   "amount": "",
+   "deadline": null,
+   "summary": "News of 2026-11-26 (fundsforNGOs) about a call, tender or funding.",
+   "eligibility": "",
+   "published": "2026-11-26",
+   "score": 9,
+   "first_seen": "2026-12-12"
   },
   {
    "id": "wb-OP00482063",
