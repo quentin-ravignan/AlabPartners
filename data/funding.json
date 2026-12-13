@@ -1,22 +1,6 @@
 {
- "updated": "2026-12-12T11:53:06Z",
+ "updated": "2026-12-13T09:42:22Z",
  "items": [
-  {
-   "id": "wb-OP00479209",
-   "title": "Review of Multimedia Classroom Program & Need Assessment for ICT Training Focusing AI",
-   "funder": "World Bank · Directorate of Secondary and Higher Education",
-   "source": "World Bank procurement",
-   "type": "Tender / EOI",
-   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479209",
-   "region": "Bangladesh",
-   "amount": "",
-   "deadline": "2026-12-09",
-   "summary": "Request for Expression of Interest · Learning Acceleration in Secondary Education Operation · Consultant Qualification  Selection",
-   "eligibility": "Firms or individual consultants depending on the notice",
-   "published": "05-Nov-2026",
-   "score": 9,
-   "first_seen": "2026-12-01"
-  },
   {
    "id": "wb-OP00483624",
    "title": "Environment & Social Safeguards #4 for the PMU",
@@ -80,6 +64,38 @@
    "published": "06-Dec-2026",
    "score": 9,
    "first_seen": "2026-12-08"
+  },
+  {
+   "id": "wb-OP00486928",
+   "title": "Hiring of Consultant Firm to Develop Early Childhood Care (ECE) Policy",
+   "funder": "World Bank · PMU GRADES STP",
+   "source": "World Bank procurement",
+   "type": "Tender / EOI",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486928",
+   "region": "Pakistan",
+   "amount": "",
+   "deadline": "2026-12-28",
+   "summary": "Request for Expression of Interest · Getting Results: Access and Delivery of quality Education Services and System Transformation in Punj · Consultant Qualification  Selection",
+   "eligibility": "Firms or individual consultants depending on the notice",
+   "published": "11-Dec-2026",
+   "score": 9,
+   "first_seen": "2026-12-13"
+  },
+  {
+   "id": "wb-OP00486897",
+   "title": "Consultant for veterinary curriculum update with cross-sectoral One Health Integration",
+   "funder": "World Bank · State Institution “Agriculture Entrepreneurship Development” Project Management Unit",
+   "source": "World Bank procurement",
+   "type": "Tender / EOI",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486897",
+   "region": "Central Asia",
+   "amount": "",
+   "deadline": "2026-12-29",
+   "summary": "Request for Expression of Interest · One Health for Pandemic Prevention, Food Systems Resilience, and Ecosystem Health in Central Asia · Individual Consultant Selection",
+   "eligibility": "Firms or individual consultants depending on the notice",
+   "published": "10-Dec-2026",
+   "score": 9,
+   "first_seen": "2026-12-13"
   },
   {
    "id": "wb-OP00483899",
@@ -288,6 +304,22 @@
    "published": "2026-11-26",
    "score": 9,
    "first_seen": "2026-12-12"
+  },
+  {
+   "id": "wb-OP00487020",
+   "title": "Study Tour to Georgia",
+   "funder": "World Bank",
+   "source": "World Bank procurement",
+   "type": "Procurement",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487020",
+   "region": "Uzbekistan",
+   "amount": "",
+   "deadline": null,
+   "summary": "Contract Award · Project Preparation Assistance: Enhancing Access to Tertiary Education through Student Loan Mechanis · Request for Quotations",
+   "eligibility": "Firms or individual consultants depending on the notice",
+   "published": "11-Dec-2026",
+   "score": 9,
+   "first_seen": "2026-12-13"
   },
   {
    "id": "wb-OP00482063",
