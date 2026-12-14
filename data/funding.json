@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T09:42:22Z",
+ "updated": "2026-12-14T10:01:25Z",
  "items": [
   {
    "id": "wb-OP00483624",
@@ -987,6 +987,51 @@
    "published": "01-Dec-2026",
    "score": 6,
    "first_seen": "2026-12-02"
+  },
+  {
+   "id": "fn-fdd521c797ac",
+   "title": "Call for Applications: eYAA Cohort 7 Local Implementing Partner Program",
+   "funder": "",
+   "source": "fundsforNGOs",
+   "type": "Call for proposals",
+   "url": "https://www2.fundsforngos.org/fellowships/call-for-applications-eyaa-cohort-7-local-implementing-partner-program/",
+   "region": "Philippines",
+   "amount": "",
+   "deadline": "2027-01-24",
+   "summary": "The eMpowering Youths Across ASEAN (eYAA): Cohort 7 initiative is now accepting applications. This opportunity, offered by the ASEAN Foundation in collaboration with the Maybank Foundation, invites civil society organizations (CSOs) and social enterprises (SEs) from Brunei Darussalam, Cambodia, Indonesia, Lao PDR, Malaysia, the Philippines, Singapore, Thailand, and Viet Nam to apply as Local Imple",
+   "eligibility": "",
+   "score": 6,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "id": "fn-ca614bab9cff",
+   "title": "Call for Proposals: eMpowering Youths Program Across ASEAN",
+   "funder": "",
+   "source": "fundsforNGOs",
+   "type": "Call for proposals",
+   "url": "https://www2.fundsforngos.org/fellowships/call-for-proposals-empowering-youths-program-across-asean/",
+   "region": "International",
+   "amount": "",
+   "deadline": "2027-01-24",
+   "summary": "Applications are now open for the eMpowering Youths Across ASEAN (eYAA) Cohort 7, a fully funded regional volunteering program organized by the ASEAN Foundation and Maybank Foundation. This initiative aims to equip ASEAN youth with hands-on experience, develop future-ready skills, and foster meaningful social impact across Southeast Asia. The application deadline is 24 January 2027. The post Call ",
+   "eligibility": "",
+   "score": 6,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "id": "fn-dcd0c85dd8ab",
+   "title": "Request for Proposals: VAC CAN Respiratory Disease Prevention IME for Adult Vaccination (Canada)",
+   "funder": "",
+   "source": "fundsforNGOs",
+   "type": "Call for proposals",
+   "url": "https://www2.fundsforngos.org/community-development-2/request-for-proposals-vac-can-respiratory-disease-prevention-ime-for-adult-vaccination-canada/",
+   "region": "Canada",
+   "amount": "",
+   "deadline": "2027-02-03",
+   "summary": "Pfizer is inviting proposals for its Independent Medical Education Grant Program aimed at improving the prevention of respiratory diseases in at-risk Canadian adults under 65. This initiative focuses on enhancing healthcare professionals’ education regarding vaccinations against respiratory diseases such as RSV, Pneumococcal disease, and COVID-19. The submission deadline for proposals is 3 Februar",
+   "eligibility": "",
+   "score": 6,
+   "first_seen": "2026-12-14"
   },
   {
    "id": "fn-82fed300acf2",
