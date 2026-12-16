@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T16:04:00Z",
+ "updated": "2026-12-16T09:52:57Z",
  "items": [
   {
    "id": "wb-OP00483624",
@@ -1050,6 +1050,21 @@
    "first_seen": "2026-12-14"
   },
   {
+   "id": "eu-ERASMUS-EDU-2027-POL-EXP-T02-AI",
+   "title": "ERASMUS-EDU-2027-POL-EXP-T02-AI— Artificial Intelligence (AI) in education — Testing scalable deployments of AI for personalised learning and formative assessment in compulsory education",
+   "funder": "European Commission",
+   "source": "EU Funding & Tenders",
+   "type": "Call for proposals",
+   "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/ERASMUS-EDU-2027-POL-EXP-T02-AI",
+   "region": "EU / international",
+   "amount": "",
+   "deadline": "2027-03-11",
+   "summary": "ERASMUS-EDU-2027-POL-EXP-T02-AI",
+   "eligibility": "Often in consortium: check eligibility of Asian countries",
+   "score": 6,
+   "first_seen": "2026-12-16"
+  },
+  {
    "id": "fn-82fed300acf2",
    "title": "Applications Open for Malek Sghiri Scholarship Program",
    "funder": "",
@@ -1335,6 +1350,21 @@
    "published": "2026-12-09",
    "score": 6,
    "first_seen": "2026-12-10"
+  },
+  {
+   "id": "fn-25e001f6d2c8",
+   "title": "European Call for Projects in Culture and Health #2",
+   "funder": "",
+   "source": "fundsforNGOs",
+   "type": "Call for proposals",
+   "url": "https://www2.fundsforngos.org/fellowships/european-call-for-projects-in-culture-and-health-2/",
+   "region": "International",
+   "amount": "",
+   "deadline": null,
+   "summary": "The CultureAndHealth Platform is inviting applications for its second European Call for Projects in Culture and Health. This opportunity seeks to fund collaborative projects that integrate culture and the arts with sectors such as health, care, education, and social/community work to improve health and wellbeing. The deadline for the Expression of Interest is 31 January 2027. The post European Cal",
+   "eligibility": "",
+   "score": 6,
+   "first_seen": "2026-12-16"
   }
  ]
 }
