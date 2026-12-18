@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T02:30:43Z",
+ "updated": "2026-12-18T01:31:02Z",
  "items": [
   {
    "id": "wb-OP00483624",
@@ -448,6 +448,54 @@
    "published": "01-Dec-2026",
    "score": 8,
    "first_seen": "2026-12-02"
+  },
+  {
+   "id": "wb-OP00487884",
+   "title": "Pond and Renovation drill wells for farm water supply",
+   "funder": "World Bank",
+   "source": "World Bank procurement",
+   "type": "Procurement",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487884",
+   "region": "Cambodia",
+   "amount": "",
+   "deadline": null,
+   "summary": "Contract Award · Second Higher Education Improvement Project · Request for Quotations",
+   "eligibility": "Firms or individual consultants depending on the notice",
+   "published": "16-Dec-2026",
+   "score": 8,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "id": "wb-OP00487975",
+   "title": "Fish feed for year1 and farm Generator and small machine, monitor and laptop Security cameras",
+   "funder": "World Bank",
+   "source": "World Bank procurement",
+   "type": "Procurement",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487975",
+   "region": "Cambodia",
+   "amount": "",
+   "deadline": null,
+   "summary": "Contract Award · Second Higher Education Improvement Project · Request for Quotations",
+   "eligibility": "Firms or individual consultants depending on the notice",
+   "published": "16-Dec-2026",
+   "score": 8,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "id": "wb-OP00487974",
+   "title": "Fish feed for year1 and farm Generator and small machine, monitor and laptop Security cameras",
+   "funder": "World Bank",
+   "source": "World Bank procurement",
+   "type": "Procurement",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487974",
+   "region": "Cambodia",
+   "amount": "",
+   "deadline": null,
+   "summary": "Contract Award · Second Higher Education Improvement Project · Request for Quotations",
+   "eligibility": "Firms or individual consultants depending on the notice",
+   "published": "16-Dec-2026",
+   "score": 8,
+   "first_seen": "2026-12-18"
   },
   {
    "id": "fn-ffe0518a0cf5",
@@ -973,20 +1021,20 @@
    "first_seen": "2026-12-15"
   },
   {
-   "id": "wb-OP00483391",
-   "title": "Senior Project Financial Officer to PMU",
-   "funder": "World Bank · Department of Planning, Ministry of Finance",
+   "id": "wb-OP00487862",
+   "title": "Capital renovation of School No. 4, Qovunchitepa mahalla, Yangiyul city, Tashkent region.",
+   "funder": "World Bank",
    "source": "World Bank procurement",
-   "type": "Tender / EOI",
-   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00483391",
-   "region": "Lao People's Democratic Republic",
+   "type": "Procurement",
+   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487862",
+   "region": "Uzbekistan",
    "amount": "",
-   "deadline": "2026-12-14",
-   "summary": "Request for Expression of Interest · Lao PDR Southeast Asia Disaster Risk Management Project II · Individual Consultant Selection",
+   "deadline": null,
+   "summary": "Contract Award · Clean Energy for Buildings in Uzbekistan · Request for Bids",
    "eligibility": "Firms or individual consultants depending on the notice",
-   "published": "29-Nov-2026",
-   "score": 6,
-   "first_seen": "2026-12-01"
+   "published": "16-Dec-2026",
+   "score": 7,
+   "first_seen": "2026-12-18"
   },
   {
    "id": "wb-OP00484822",
@@ -1011,7 +1059,7 @@
    "source": "World Bank procurement",
    "type": "Tender / EOI",
    "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486739",
-   "region": "Nepal",
+   "region": "",
    "amount": "",
    "deadline": "2026-12-31",
    "summary": "Request for Expression of Interest · Nepal Safer Schools Project · Quality And Cost-Based Selection",
