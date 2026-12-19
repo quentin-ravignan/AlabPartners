@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T01:31:02Z",
+ "updated": "2026-12-19T01:23:27Z",
  "items": [
   {
    "id": "wb-OP00483624",
@@ -496,6 +496,21 @@
    "published": "16-Dec-2026",
    "score": 8,
    "first_seen": "2026-12-18"
+  },
+  {
+   "id": "fn-4dd0d856609f",
+   "title": "Submit Applications: SUSI Programme for Scholars (Vietnam)",
+   "funder": "",
+   "source": "fundsforNGOs",
+   "type": "Call for proposals",
+   "url": "https://www2.fundsforngos.org/individuals/submit-applications-susi-programme-for-scholars-vietnam/",
+   "region": "Vietnam",
+   "amount": "",
+   "deadline": null,
+   "summary": "The U.S. Embassy in Hanoi and U.S. Consulate General in Ho Chi Minh City invite applications for the Summer 2027 Study of the United States Institutes (SUSI) programs for Scholars. This five-week program offers university lecturers, researchers, and related professionals an in-depth understanding of American society, innovation, and institutions. Applications must be submitted by 11:59 PM on 12 Ja",
+   "eligibility": "",
+   "score": 8,
+   "first_seen": "2026-12-19"
   },
   {
    "id": "fn-ffe0518a0cf5",
