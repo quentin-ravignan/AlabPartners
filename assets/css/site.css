@@ -221,3 +221,19 @@ footer a { color: var(--muted); }
 .hero-video::after { content: ""; position: absolute; left: 50%; bottom: 26px; width: 1px; height: 44px; background: linear-gradient(rgba(255,255,255,0), rgba(255,255,255,.7)); }
 @media (max-width: 900px) { .hero.hero-video { min-height: 0; padding: 90px 0 80px; } .hero-video .hero-shade { background: rgba(16,14,12,.74); } .hero-video::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hero-video .hero-bg { display: none; } .hero.hero-video { background: #14120f url("../video/hero-poster.jpg") center / cover; } }
+
+/* ---- mobile: lighter first screen — full-height video, title + buttons at the bottom,
+   intro paragraph moved just below the hero (.hero-intro) ---- */
+.hero-intro { display: none; }
+@media (max-width: 700px) {
+  .hero.hero-video { min-height: calc(100svh - 68px); align-items: flex-end; padding: 40px 0 56px; }
+  .hero-video .hero-shade { background: linear-gradient(0deg, rgba(16,14,12,.86) 0%, rgba(16,14,12,.55) 45%, rgba(16,14,12,.12) 100%); }
+  .hero-video .eyebrow { font-size: .68rem; letter-spacing: .18em; margin-bottom: 10px; }
+  .hero-video h1 { font-size: clamp(2.1rem, 9.5vw, 2.6rem); margin-bottom: 0; }
+  .hero-video .hero-copy .lead { display: none; }
+  .hero-video .hero-cta { margin-top: 24px; }
+  .hero-video .hero-cta .btn { padding: 11px 18px; font-size: .9rem; }
+  .hero-video .hero-credit { bottom: 10px; }
+  .hero-intro { display: block; padding: 36px 0 8px; }
+  .hero-intro .lead { margin: 0; font-size: 1.08rem; color: var(--ink-2); }
+}
