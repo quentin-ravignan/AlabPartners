@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T01:19:19Z",
+ "updated": "2026-12-22T03:22:49Z",
  "items": [
   {
    "id": "wb-OP00486928",
@@ -1364,6 +1364,21 @@
    "eligibility": "",
    "score": 6,
    "first_seen": "2026-12-16"
+  },
+  {
+   "id": "fn-d49457f8a272",
+   "title": "Call for Project Proposals: European Solidarity Corps",
+   "funder": "",
+   "source": "fundsforNGOs",
+   "type": "Call for proposals",
+   "url": "https://www2.fundsforngos.org/fellowships/call-for-project-proposals-european-solidarity-corps/",
+   "region": "International",
+   "amount": "",
+   "deadline": null,
+   "summary": "The European Solidarity Corps has announced its 2027 Call for Proposals, inviting organizations across Europe to apply for funding to support youth-focused volunteer and solidarity projects. This call is managed by the European Education and Culture Executive Agency and National Agencies, with various deadlines throughout the year. Applicants are encouraged to consult the official Programme Guide ",
+   "eligibility": "",
+   "score": 6,
+   "first_seen": "2026-12-22"
   }
  ]
 }
