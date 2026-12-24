@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T02:30:16Z",
+ "updated": "2026-12-24T02:46:07Z",
  "items": [
   {
    "id": "wb-OP00486928",
@@ -1031,6 +1031,21 @@
    "eligibility": "",
    "score": 7,
    "first_seen": "2026-12-23"
+  },
+  {
+   "id": "fn-1c3901725d3f",
+   "title": "Call for EOIs: Strengthening Remedial Learning for Grades 6-8 (India)",
+   "funder": "",
+   "source": "fundsforNGOs",
+   "type": "Call for proposals",
+   "url": "https://www2.fundsforngos.org/fellowships/call-for-eois-strengthening-remedial-learning-for-grades-6-8-india/",
+   "region": "India",
+   "amount": "",
+   "deadline": null,
+   "summary": "UNICEF invites qualified organizations to submit expressions of interest for a partnership that will strengthen state-led remedial learning in mathematics and science for Grades 6–8 in Maharashtra. The selected organization will help develop a statewide remediation strategy, Marathi-language learning resources, training systems, and monitoring tools between February 1 and August 31, 2027. Focus Ar",
+   "eligibility": "",
+   "score": 7,
+   "first_seen": "2026-12-24"
   },
   {
    "id": "wb-OP00486739",
