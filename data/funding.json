@@ -1,22 +1,6 @@
 {
- "updated": "2026-12-31T02:49:12Z",
+ "updated": "2027-01-01T02:48:14Z",
  "items": [
-  {
-   "id": "wb-OP00486928",
-   "title": "Hiring of Consultant Firm to Develop Early Childhood Care (ECE) Policy",
-   "funder": "World Bank · PMU GRADES STP",
-   "source": "World Bank procurement",
-   "type": "Tender / EOI",
-   "url": "https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00486928",
-   "region": "Pakistan",
-   "amount": "",
-   "deadline": "2026-12-28",
-   "summary": "Request for Expression of Interest · Getting Results: Access and Delivery of quality Education Services and System Transformation in Punj · Consultant Qualification  Selection",
-   "eligibility": "Firms or individual consultants depending on the notice",
-   "published": "11-Dec-2026",
-   "score": 9,
-   "first_seen": "2026-12-13"
-  },
   {
    "id": "wb-OP00486897",
    "title": "Consultant for veterinary curriculum update with cross-sectoral One Health Integration",
@@ -1408,6 +1392,37 @@
    "eligibility": "",
    "score": 6,
    "first_seen": "2026-12-22"
+  },
+  {
+   "id": "fn-5ca19a0d1615",
+   "title": "Request for Proposals: SBIF ILM Construction Grant of School Building (India)",
+   "funder": "",
+   "source": "fundsforNGOs",
+   "type": "Call for proposals",
+   "url": "https://www2.fundsforngos.org/fellowships/request-for-proposals-sbif-ilm-construction-grant-of-school-building-india/",
+   "region": "India",
+   "amount": "",
+   "deadline": null,
+   "summary": "SBI Foundation invites proposals from eligible Indian nonprofit organisations under its SBIF ILM Construction Grant to establish a safe, accessible and inclusive composite school in Madhauli, Aligarh. With funding ranging from ₹2.5 crore to ₹3.25 crore, the initiative aims to replace unsafe and separated school facilities with a unified learning campus serving students from pre-primary... [Read Mo",
+   "eligibility": "",
+   "score": 6,
+   "first_seen": "2027-01-01"
+  },
+  {
+   "id": "gn-d744f8e02297",
+   "title": "Arab States call for practical tools to align education planning with",
+   "funder": "UNESCO",
+   "source": "Google News",
+   "type": "News",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNWVFtYkJzLTVJSjI5bEZfanNXd0lUTW9yMXJWblAyRkIwT1FJYlBIekxjQ0VCU0hZNWJReDlDQ21EZ0xycU9pUFZuZWxMUVB3ZGVwQ0VZRndFcHBpYkxheXZMV0FDR3AtMWt6M29kWEF1NnR6UDByd1J2bkN5QzBuNm0xQ0EzcUtJN05zaDluUVhTemJsSi04ZXFfUWZSLTdsMmh4d0ZCX1E1d0FVaFZadGdOZGlsOXJRUXFJVHM1aEh0QWJZSll5anR3?oc=5",
+   "region": "",
+   "amount": "",
+   "deadline": null,
+   "summary": "News of 2026-12-18 (UNESCO) about a call, tender or funding.",
+   "eligibility": "",
+   "published": "2026-12-18",
+   "score": 6,
+   "first_seen": "2027-01-01"
   }
  ]
 }
